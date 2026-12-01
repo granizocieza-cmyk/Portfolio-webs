@@ -42,7 +42,6 @@
     transition:transform .45s cubic-bezier(.2,.7,.2,1),background-color .3s,border-color .3s,backdrop-filter .3s;
     border-bottom:1px solid transparent}
   .top.is-scrolled{background:rgba(244,241,234,.72);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-color:var(--line)}
-  .top.is-hidden{transform:translateY(-100%)}
   .top__in{height:100%;width:min(1280px,100% - 40px);margin-inline:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
   .logo{justify-self:start;font-family:var(--serif);font-size:25px;line-height:1;text-decoration:none;white-space:nowrap}
   .logo span{font-style:italic;color:var(--muted)}
@@ -507,15 +506,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* --- Cabecera: fondo al hacer scroll, se oculta al bajar y vuelve al subir --- */
-  var lastY = scrollY;
+  /* --- Cabecera: siempre visible; toma fondo al hacer scroll --- */
   function onScroll() {
-    var y = scrollY;
-    top.classList.toggle('is-scrolled', y > 12);
-    if (!panel.classList.contains('is-open')) {
-      top.classList.toggle('is-hidden', y > lastY && y > 160);
-    }
-    lastY = y;
+    top.classList.toggle('is-scrolled', scrollY > 12);
   }
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
