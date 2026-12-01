@@ -32,7 +32,7 @@
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  .wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+  .wrap{width:min(1280px,100% - 40px);margin-inline:auto}
 
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -101,16 +101,7 @@
   .cta.dark{background:var(--ink);color:var(--bg)}
   .cta.dark:hover{background:#000}
   .cta:not(.dark):hover{background:var(--ink);color:var(--bg)}
-  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
-  h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6vw,82px);line-height:.98;letter-spacing:-.02em;margin:20px 0 0;max-width:14ch}
-  h1 em{color:var(--accent)}
   .lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:56ch}
-  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--line)}
-  .fact{padding:22px 24px 0 0}
-  .fact + .fact{padding-left:24px;border-left:1px solid var(--line)}
-  .fact b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1}
-  .fact span{font-size:14px;color:var(--muted)}
 
   /* Degradado animado de fondo */
   .fondo{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
@@ -164,52 +155,49 @@
     .desliza i::after{transform:translateY(14px)}
   }
 
+  /* ===== Secciones (rediseño) ===== */
+  .sec{padding:clamp(104px,12vw,176px) 0 0}
+  .sec__cab{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 48px;margin-bottom:clamp(48px,6vw,88px)}
+  .sec__titulo{font-family:var(--serif);font-weight:400;font-size:clamp(48px,6.6vw,104px);line-height:.94;letter-spacing:-.022em;margin-top:20px}
+  .sec__titulo .l,.contact h2 .l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+  .sec__titulo .l > span,.contact h2 .l > span{display:block}
+  .sec__titulo em{color:var(--accent);padding-right:.04em}
+  .sec__nota{font-size:14px;color:var(--muted);max-width:28ch;text-align:right;padding-bottom:10px}
+
   /* Trabajos */
-  .work{padding:56px 0 40px}
-  .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-  .section-head h2{font-size:15px;font-family:var(--sans);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-  .section-head span{font-size:14px;color:var(--muted)}
-  h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,56px);line-height:1;letter-spacing:-.015em}
-  .section-head p{color:var(--muted);max-width:40ch;font-size:15px}
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
-
-  .card{display:block;text-decoration:none;color:inherit;outline:none}
-  .frame{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
-    box-shadow:0 1px 0 rgba(0,0,0,.03),0 18px 40px -24px rgba(40,30,20,.35);
-    transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
-  .bar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
-  .bar i{width:9px;height:9px;border-radius:50%;background:#d9d3c7}
-  .bar .url{margin-left:10px;flex:1;font-size:12px;color:var(--muted);background:var(--bg);border-radius:6px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .shot{aspect-ratio:16/10;overflow:hidden;background:#e9e5dc}
-  .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-  .meta{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:20px 4px 0}
-  .meta h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1}
-  .meta p{color:var(--muted);font-size:14.5px;margin-top:4px}
-  .tags{padding:0;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-  .tags li.role{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .proyectos{display:grid;gap:clamp(80px,10vw,144px)}
+  .proyecto{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4.5vw,72px);align-items:end;text-decoration:none;color:inherit;outline:none}
+  .proyecto:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .proyecto:nth-child(even) .proyecto__img{order:2}
+  .proyecto__img{position:relative;overflow:hidden;border-radius:var(--radius);aspect-ratio:16/10;background:#e9e5dc;
+    box-shadow:0 1px 0 rgba(0,0,0,.03),0 40px 70px -40px rgba(60,25,10,.5)}
+  .proyecto__img picture{position:absolute;inset:-6% 0;display:block}
+  .proyecto__img img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+  .proyecto__num{font-family:var(--serif);font-size:22px;color:var(--accent)}
+  .proyecto h3{font-family:var(--serif);font-weight:400;font-size:clamp(42px,4.8vw,72px);line-height:.98;letter-spacing:-.018em;margin-top:8px}
+  .proyecto p{color:var(--muted);margin-top:14px;max-width:34ch}
+  .tags{padding:0;display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
   .tags li{list-style:none;font-size:12px;font-weight:600;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
-  .go{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--ink);
+  .tags li.role{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .proyecto__ir{display:inline-flex;align-items:center;gap:14px;margin-top:36px;font-weight:600;font-size:15px}
+  .proyecto__ir i{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);
     transition:background .25s,color .25s,transform .45s cubic-bezier(.2,.7,.2,1)}
-  .go svg{width:18px;height:18px}
-  .card:hover .frame,.card:focus-visible .frame{transform:translateY(-6px);box-shadow:0 1px 0 rgba(0,0,0,.03),0 30px 60px -28px rgba(40,30,20,.45)}
-  .card:hover .shot img{transform:scale(1.025)}
-  .card:hover .go,.card:focus-visible .go{background:var(--ink);color:var(--bg);transform:rotate(-45deg)}
-  .card:focus-visible .frame{outline:2px solid var(--accent);outline-offset:4px}
-  @media (prefers-reduced-motion:reduce){.frame,.shot img,.go{transition:none}.card:hover .frame{transform:none}.card:hover .shot img{transform:none}}
+  .proyecto__ir svg{width:18px;height:18px}
+  .proyecto:hover img{transform:scale(1.035)}
+  .proyecto:hover .proyecto__ir i,.proyecto:focus-visible .proyecto__ir i{background:var(--ink);color:var(--bg);transform:rotate(-45deg)}
+  .proyecto:focus-visible .proyecto__img{outline:2px solid var(--accent);outline-offset:4px}
 
-
-  /* Carta QR */
-  .qrsec{padding:88px 0;border-top:1px solid var(--line);margin-top:72px}
-  .qr-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
-  .qrsec h2 em{color:var(--accent)}
-  .qrsec .lead{margin-top:18px}
-  .ticks{list-style:none;padding:0;margin:28px 0 32px;display:grid;gap:14px}
-  .ticks li{display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:15.5px}
-  .ticks li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4f1ea' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/13px no-repeat;margin-top:1px}
+  /* Servicios: carta QR */
+  .qr-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+  .qrsec{overflow-x:clip}
+  .qrsec .lead{margin-top:26px;max-width:46ch}
+  .ticks{list-style:none;padding:0;margin:40px 0;border-top:1px solid var(--line);counter-reset:t}
+  .ticks li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .ticks li::before{counter-increment:t;content:"0" counter(t);font-family:var(--serif);font-size:19px;line-height:1.3;color:var(--accent)}
   .ticks b{font-weight:700}
   .ticks span{color:var(--muted)}
-  .stage{position:relative;display:grid;place-items:center;padding:40px 0;
-}
+  .stage{position:relative;isolation:isolate;display:grid;place-items:center;padding:48px 0 0}
+  .stage::before{content:"";position:absolute;z-index:-1;inset:0 -10% 10%;background:radial-gradient(closest-side,rgba(194,70,28,.32),rgba(194,70,28,0));filter:blur(30px)}
   .tent{width:min(330px,100%);background:#16120f;color:#efe6d6;border-radius:6px;padding:34px 32px 30px;text-align:center;
     box-shadow:0 2px 0 #0b0907,0 40px 60px -30px rgba(30,20,10,.6),0 12px 24px -12px rgba(30,20,10,.4);transform:perspective(900px) rotateX(6deg)}
   .tent .tent-name{font-family:Georgia,"Times New Roman",serif;letter-spacing:.18em;font-size:20px}
@@ -219,30 +207,33 @@
   .qrbox{background:#f6efe2;color:#16120f;padding:14px;border-radius:4px;width:190px;margin:0 auto;display:block}
   .qr{display:block;width:100%;height:auto}
   .tent .tent-foot{font-size:11px;letter-spacing:.12em;color:#a99d8a;margin-top:16px;text-transform:uppercase}
-  .scan-hint{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
-  @media (max-width:860px){.qr-grid{grid-template-columns:1fr;gap:24px}.qrsec{margin-top:48px;padding:64px 0}}
+  .scan-hint{margin-top:26px;font-size:13px;color:var(--muted);text-align:center}
 
-  /* Cómo trabajo */
-  .how{padding:88px 0;border-top:1px solid var(--line)}
-  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:44px;counter-reset:s}
-  .step{padding-top:20px;border-top:1px solid var(--ink)}
-  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:20px;color:var(--accent)}
-  .step h3{font-size:18px;font-weight:700;margin:10px 0 6px}
-  .step p{color:var(--muted);font-size:15px}
+  /* Proceso */
+  .cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+  .cifra{padding:30px 32px 0 0}
+  .cifra + .cifra{padding-left:32px;border-left:1px solid var(--line)}
+  .cifra b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(52px,6.4vw,100px);line-height:1;letter-spacing:-.025em}
+  .cifra span{display:block;margin-top:12px;font-size:15px;color:var(--muted);max-width:24ch}
+  .pasos{position:relative;list-style:none;padding:40px 0 0;margin:clamp(80px,9vw,128px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;counter-reset:s}
+  .pasos::before,.pasos__linea{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+  .pasos__linea{background:var(--ink);transform-origin:left;transform:scaleX(var(--p,1))}
+  .paso{position:relative}
+  .paso::after{content:"";position:absolute;top:-45px;left:0;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--ink)}
+  .paso::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:22px;color:var(--accent)}
+  .paso h3{font-size:19px;font-weight:700;margin:12px 0 8px}
+  .paso p{color:var(--muted);font-size:15px;max-width:34ch}
 
   /* Contacto */
-  .contact{background:var(--ink);color:var(--bg);border-radius:22px;padding:clamp(40px,6vw,72px);margin-bottom:56px;
-    display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,5vw,64px);align-items:end}
-  .contact .btn{color:var(--bg)}
-  .contact .btn.primary{color:var(--ink)}
-  footer .redes{display:flex;gap:18px;flex-wrap:wrap}
-  footer .redes a{color:inherit;text-decoration:none}
-  footer .redes a:hover{color:var(--ink)}
-  .contact h2{color:var(--bg)}
-  .contact h2 em{color:#e0a07e}
-  .contact p{color:#b9b4aa;margin-top:16px;max-width:44ch}
-  .btns{display:flex;flex-direction:column;gap:12px}
-  .btn{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;
+  .contacto{padding:clamp(104px,12vw,176px) 0 56px}
+  .contact{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(36px,6vw,88px);
+    display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:end}
+  .contact::before{content:"";position:absolute;z-index:-1;width:70%;aspect-ratio:1;left:-20%;top:-55%;background:radial-gradient(closest-side,rgba(194,70,28,.5),rgba(194,70,28,0));filter:blur(30px)}
+  .contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,6vw,92px);line-height:.94;letter-spacing:-.022em;color:var(--bg)}
+  .contact h2 em{color:#e0a07e;padding-right:.04em}
+  .contact p{color:#b9b4aa;margin-top:22px;max-width:40ch;font-size:17px}
+  .btns{display:flex;flex-direction:column;gap:10px}
+  .btn{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;color:var(--bg);
     border:1px solid #3a3a3f;transition:background .2s,border-color .2s}
   .btn:hover{background:#26262a;border-color:#55555c}
   .btn.primary{background:var(--bg);color:var(--ink);border-color:var(--bg)}
@@ -250,26 +241,34 @@
 
   footer{padding:0 0 40px;color:var(--muted);font-size:13px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer .redes{display:flex;gap:18px;flex-wrap:wrap}
+  footer .redes a{color:inherit;text-decoration:none}
+  footer .redes a:hover{color:var(--ink)}
+
+  /* Estado inicial de las animaciones de scroll */
+  .anim .sec__titulo .l > span,.anim .contact h2 .l > span{transform:translateY(108%)}
+  .anim [data-revela]{opacity:0;transform:translateY(24px)}
+  .anim .pasos__linea{--p:0}
 
   @media (max-width:860px){
-    .grid{grid-template-columns:1fr;gap:48px}
-    .steps{grid-template-columns:1fr;gap:28px}
-    .contact{grid-template-columns:1fr}
-    .section-head{flex-direction:column;align-items:start}
-    .nav{display:none}
-    .hero-grid{grid-template-columns:1fr;gap:20px}
+    .sec__cab{grid-template-columns:1fr}
+    .sec__nota{text-align:left;padding-bottom:0}
+    .proyecto,.proyecto:nth-child(even){grid-template-columns:1fr;gap:24px}
+    .proyecto:nth-child(even) .proyecto__img{order:0}
+    .proyecto__ir{margin-top:26px}
+    .qr-grid{grid-template-columns:1fr;gap:24px}
+    .cifras{grid-template-columns:1fr}
+    .cifra,.cifra + .cifra{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}
+    .pasos{grid-template-columns:1fr;gap:40px;padding:0 0 0 36px}
+    .pasos::before,.pasos__linea{left:4px;right:auto;top:6px;bottom:0;width:1px;height:auto}
+    .pasos__linea{transform-origin:top;transform:scaleY(var(--p,1))}
+    .paso::after{top:6px;left:-36px}
+    .contact{grid-template-columns:1fr;border-radius:22px}
+    .contacto{padding-bottom:40px}
   }
-  @media (max-width:560px){
-    .wrap{width:calc(100% - 36px)}
-    .hero{padding:44px 0 60px}
-    .facts{grid-template-columns:1fr}
-    .avail{font-size:12px;padding:6px 11px}
-    .avail-long{display:none}
-    .brand{font-size:23px;white-space:nowrap}
-    .work{padding-top:40px}
-    .fact,.fact + .fact{padding:18px 0;border-left:0;border-bottom:1px solid var(--line)}
-    .work{padding-top:64px}
-    .meta h3{font-size:26px}
+  @media (prefers-reduced-motion:reduce){
+    .proyecto__img img,.proyecto__ir i{transition:none}
+    .proyecto:hover img{transform:none}
   }
 </style>
 </head>
@@ -342,73 +341,67 @@
     <a class="desliza" href="#trabajos" data-entra><span>Desliza</span><i aria-hidden="true"></i></a>
   </section>
 
-  <section class="work" id="trabajos">
+  <section class="sec" id="trabajos">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Trabajos seleccionados</h2>
-        <span>Pulsa para ver cada web completa</span>
-      </div>
+      <header class="sec__cab">
+        <div>
+          <span class="etiqueta" data-revela>Trabajos</span>
+          <h2 class="sec__titulo"><span class="l"><span>Trabajos</span></span><span class="l"><span><em>seleccionados</em></span></span></h2>
+        </div>
+        <p class="sec__nota" data-revela>Pulsa para ver cada web completa</p>
+      </header>
 
-      <div class="grid">
-        <a class="card" href="boina-y-copa/">
-          <div class="frame">
-            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">Demo · Boina y Copa</span></div>
-            <div class="shot">
-              <picture>
-                <source srcset="img/boina-y-copa.webp" type="image/webp">
-                <img src="img/boina-y-copa.jpg" alt="Portada de la web del bar restaurante Boina y Copa" width="1600" height="1000" fetchpriority="high">
-              </picture>
-            </div>
+      <div class="proyectos">
+        <a class="proyecto" href="boina-y-copa/">
+          <div class="proyecto__img" data-revela>
+            <picture>
+              <source srcset="img/boina-y-copa.webp" type="image/webp">
+              <img src="img/boina-y-copa.jpg" alt="Portada de la web del bar restaurante Boina y Copa" width="1600" height="1000" loading="lazy">
+            </picture>
           </div>
-          <div class="meta">
-            <div>
-              <h3>Boina y Copa</h3>
-              <p>Bar restaurante · Carta digital, horario y reservas</p>
-              <ul class="tags"><li class="role">Diseño + desarrollo</li><li>Carta digital</li><li>Reservas por WhatsApp</li><li>Abierto ahora</li></ul>
-            </div>
-            <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="proyecto__info" data-revela>
+            <span class="proyecto__num">01</span>
+            <h3>Boina y Copa</h3>
+            <p>Bar restaurante · Carta digital, horario y reservas</p>
+            <ul class="tags"><li class="role">Diseño + desarrollo</li><li>Carta digital</li><li>Reservas por WhatsApp</li><li>Abierto ahora</li></ul>
+            <span class="proyecto__ir">Ver la web <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
           </div>
         </a>
 
-        <a class="card" href="arvelo/">
-          <div class="frame">
-            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">Demo · Electricidad Arvelo</span></div>
-            <div class="shot">
-              <picture>
-                <source srcset="img/arvelo.webp" type="image/webp">
-                <img src="img/arvelo.jpg" alt="Portada de la web de la tienda Electricidad Arvelo" width="1600" height="1000" fetchpriority="high">
-              </picture>
-            </div>
+        <a class="proyecto" href="arvelo/">
+          <div class="proyecto__img" data-revela>
+            <picture>
+              <source srcset="img/arvelo.webp" type="image/webp">
+              <img src="img/arvelo.jpg" alt="Portada de la web de la tienda Electricidad Arvelo" width="1600" height="1000" loading="lazy">
+            </picture>
           </div>
-          <div class="meta">
-            <div>
-              <h3>Electricidad Arvelo</h3>
-              <p>Tienda de material eléctrico · Productos, servicios y mapa</p>
-              <ul class="tags"><li class="role">Diseño + desarrollo</li><li>Escaparate de productos</li><li>Mapa</li><li>Llamada directa</li></ul>
-            </div>
-            <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <div class="proyecto__info" data-revela>
+            <span class="proyecto__num">02</span>
+            <h3>Electricidad Arvelo</h3>
+            <p>Tienda de material eléctrico · Productos, servicios y mapa</p>
+            <ul class="tags"><li class="role">Diseño + desarrollo</li><li>Escaparate de productos</li><li>Mapa</li><li>Llamada directa</li></ul>
+            <span class="proyecto__ir">Ver la web <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
           </div>
         </a>
-
       </div>
     </div>
   </section>
 
-  <section class="qrsec" id="carta-qr">
+  <section class="sec qrsec" id="carta-qr">
     <div class="wrap qr-grid">
       <div>
-        <span class="eyebrow">Para bares y restaurantes</span>
-        <h2 style="margin-top:18px">Carta digital <em>con QR</em></h2>
-        <p class="lead">Tus clientes escanean el código de la mesa y ven la carta en su móvil, bien organizada y fácil de leer. Va incluida en la web de tu restaurante.</p>
-        <ul class="ticks">
+        <span class="etiqueta" data-revela>Servicios · Para bares y restaurantes</span>
+        <h2 class="sec__titulo"><span class="l"><span>Carta digital</span></span><span class="l"><span><em>con QR</em></span></span></h2>
+        <p class="lead" data-revela>Tus clientes escanean el código de la mesa y ven la carta en su móvil, bien organizada y fácil de leer. Va incluida en la web de tu restaurante.</p>
+        <ul class="ticks" data-revela>
           <li><div><b>Cambia precios y platos al momento.</b> <span>Sin volver a imprimir cartas.</span></div></li>
           <li><div><b>Carta por categorías.</b> <span>Entrantes, tostas, raciones, postres… con ingredientes y alérgenos.</span></div></li>
           <li><div><b>QR listo para imprimir.</b> <span>Te lo entrego en alta calidad para mesas, barra y escaparate.</span></div></li>
           <li><div><b>Sin apps ni descargas.</b> <span>Se abre con la cámara de cualquier móvil.</span></div></li>
         </ul>
-        <a class="cta dark" href="boina-y-copa/#carta">Ver carta de ejemplo <span aria-hidden="true">→</span></a>
+        <a class="cta dark" href="boina-y-copa/#carta" data-revela>Ver carta de ejemplo <span aria-hidden="true">→</span></a>
       </div>
-      <div>
+      <div data-revela>
         <div class="stage">
           <div class="tent">
             <div class="tent-name">BOINA Y COPA</div>
@@ -424,34 +417,42 @@
     </div>
   </section>
 
-  <section class="how" id="como-trabajo">
+  <section class="sec" id="como-trabajo">
     <div class="wrap">
-      <h2>Cómo trabajo</h2>
-      <div class="facts">
-        <div class="fact"><b>1–2 días</b><span>para ver una demo de tu negocio, gratis</span></div>
-        <div class="fact"><b>3–4 días</b><span>para tener la web completa</span></div>
-        <div class="fact"><b>100&nbsp;% tuya</b><span>dominio y hosting a tu nombre</span></div>
+      <header class="sec__cab">
+        <div>
+          <span class="etiqueta" data-revela>Proceso</span>
+          <h2 class="sec__titulo"><span class="l"><span>Cómo <em>trabajo</em></span></span></h2>
+        </div>
+      </header>
+      <div class="cifras">
+        <div class="cifra" data-revela><b>1–2 días</b><span>para ver una demo de tu negocio, gratis</span></div>
+        <div class="cifra" data-revela><b>3–4 días</b><span>para tener la web completa</span></div>
+        <div class="cifra" data-revela><b>100&nbsp;% tuya</b><span>dominio y hosting a tu nombre</span></div>
       </div>
-      <div class="steps">
-        <div class="step"><h3>Te enseño una demo</h3><p>Preparo gratis una versión de la web con tu negocio para que la veas en tu móvil antes de decidir nada.</p></div>
-        <div class="step"><h3>La ajustamos juntos</h3><p>Cambiamos textos, fotos, colores y secciones hasta que sea como quieres. Web completa en 3–4 días.</p></div>
-        <div class="step"><h3>La publicas a tu nombre</h3><p>Te guío paso a paso para contratar dominio y hosting a tu nombre, así la web siempre es tuya.</p></div>
-      </div>
+      <ol class="pasos">
+        <li class="pasos__linea" role="presentation" aria-hidden="true"></li>
+        <li class="paso" data-revela><h3>Te enseño una demo</h3><p>Preparo gratis una versión de la web con tu negocio para que la veas en tu móvil antes de decidir nada.</p></li>
+        <li class="paso" data-revela><h3>La ajustamos juntos</h3><p>Cambiamos textos, fotos, colores y secciones hasta que sea como quieres. Web completa en 3–4 días.</p></li>
+        <li class="paso" data-revela><h3>La publicas a tu nombre</h3><p>Te guío paso a paso para contratar dominio y hosting a tu nombre, así la web siempre es tuya.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="wrap" id="contacto">
-    <div class="contact">
-      <div>
-        <h2>¿Hacemos la <em>de tu negocio</em>?</h2>
-        <p>Escríbeme, cuéntame qué negocio tienes y te preparo una demo gratis, sin compromiso.</p>
-      </div>
-      <div class="btns">
-        <a class="btn primary" href="https://wa.me/34608706199" target="_blank" rel="noopener">WhatsApp · +34 608 706 199 <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="https://www.instagram.com/rodri_fnl/" target="_blank" rel="noopener">Instagram · @rodri_fnl <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="https://www.linkedin.com/in/rodrigo-granizo-cieza-69457a424/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="https://www.fiverr.com/rodrigo_fnl" target="_blank" rel="noopener">Fiverr <span aria-hidden="true">↗</span></a>
-        <a class="btn" href="https://github.com/granizocieza-cmyk" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+  <section class="contacto" id="contacto">
+    <div class="wrap">
+      <div class="contact" data-revela>
+        <div>
+          <h2><span class="l"><span>¿Hacemos la</span></span><span class="l"><span><em>web de tu negocio</em>?</span></span></h2>
+          <p>Escríbeme, cuéntame qué negocio tienes y te preparo una demo gratis, sin compromiso.</p>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="https://wa.me/34608706199" target="_blank" rel="noopener">WhatsApp · +34 608 706 199 <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://www.instagram.com/rodri_fnl/" target="_blank" rel="noopener">Instagram · @rodri_fnl <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/rodrigo-granizo-cieza-69457a424/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://www.fiverr.com/rodrigo_fnl" target="_blank" rel="noopener">Fiverr <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/granizocieza-cmyk" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -560,13 +561,52 @@ document.addEventListener('DOMContentLoaded', function () {
   gsap.to('.fondo .b2', { xPercent: 18, yPercent: -12, scale: 0.9, duration: 11, ease: 'sine.inOut', repeat: -1, yoyo: true });
   gsap.to('.fondo .b3', { xPercent: 20, yPercent: 14, duration: 17, ease: 'sine.inOut', repeat: -1, yoyo: true });
 
-  // parallax ligero del móvil
-  if (window.ScrollTrigger) {
-    gsap.to('[data-parallax]', {
-      yPercent: -12, ease: 'none',
-      scrollTrigger: { trigger: '.portada', start: 'top top', end: 'bottom top', scrub: true }
-    });
+  // sin ScrollTrigger: se muestra todo lo de las secciones tal cual
+  if (!window.ScrollTrigger) {
+    gsap.set('.sec__titulo .l > span, .contact h2 .l > span, [data-revela]', { clearProps: 'all' });
+    gsap.set('.pasos__linea', { '--p': 1 });
+    return;
   }
+
+  // parallax ligero del móvil
+  gsap.to('[data-parallax]', {
+    yPercent: -12, ease: 'none',
+    scrollTrigger: { trigger: '.portada', start: 'top top', end: 'bottom top', scrub: true }
+  });
+
+  // titulares de sección: entran por líneas
+  gsap.utils.toArray('.sec__titulo, .contact h2').forEach(function (h) {
+    gsap.to(h.querySelectorAll('.l > span'), {
+      y: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out',
+      scrollTrigger: { trigger: h, start: 'top 88%', once: true }
+    });
+  });
+
+  // bloques que aparecen al llegar
+  ScrollTrigger.batch('[data-revela]', {
+    start: 'top 90%', once: true,
+    onEnter: function (els) { gsap.to(els, { opacity: 1, y: 0, duration: 1, stagger: 0.08, ease: 'expo.out' }); }
+  });
+
+  // capturas de los proyectos con parallax dentro del marco
+  gsap.utils.toArray('.proyecto__img picture').forEach(function (p) {
+    gsap.fromTo(p, { yPercent: -4 }, {
+      yPercent: 4, ease: 'none',
+      scrollTrigger: { trigger: p.parentNode, start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  });
+
+  // el cartel QR se endereza al bajar
+  gsap.fromTo('.stage', { rotate: -5, y: 40 }, {
+    rotate: 0, y: 0, ease: 'none',
+    scrollTrigger: { trigger: '.qrsec', start: 'top bottom', end: 'center center', scrub: true }
+  });
+
+  // la línea del proceso se va llenando
+  gsap.to('.pasos__linea', {
+    '--p': 1, ease: 'none',
+    scrollTrigger: { trigger: '.pasos', start: 'top 80%', end: 'bottom 60%', scrub: true }
+  });
 });
 </script>
 </body>
