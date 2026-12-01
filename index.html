@@ -13,6 +13,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
+<script>
+  // Oculta lo que se va a animar solo si hay movimiento permitido; si GSAP no carga, se muestra igual.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('anim');
+    setTimeout(function(){ if (!window.gsap) document.documentElement.classList.remove('anim'); }, 3000);
+  }
+</script>
 <style>
   :root{
     --bg:#f4f1ea; --paper:#fbfaf6; --ink:#18181b; --muted:#6b6862; --line:#dcd7cc;
@@ -26,21 +34,69 @@
   a{color:inherit}
   .wrap{width:min(1160px,100% - 48px);margin-inline:auto}
 
-  /* Cabecera */
-  header{padding:28px 0}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .brand{font-family:var(--serif);font-size:26px;letter-spacing:.2px;text-decoration:none}
-  .brand span{color:var(--muted);font-style:italic}
-  .nav{display:flex;gap:28px;font-size:14px;font-weight:500}
-  .nav a{text-decoration:none;color:var(--muted);transition:color .2s}
-  .nav a:hover{color:var(--ink)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-  /* Portada */
-  .avail{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:var(--paper)}
-  .avail::before{content:"";width:8px;height:8px;border-radius:50%;background:#3f9b5a;box-shadow:0 0 0 4px rgba(63,155,90,.15)}
-  .hero{padding:40px 0 8px}
-  .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
-  .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  /* ===== Cabecera (rediseño) ===== */
+  .top{--h:72px;position:fixed;inset:0 0 auto;z-index:50;height:var(--h);
+    transition:transform .45s cubic-bezier(.2,.7,.2,1),background-color .3s,border-color .3s,backdrop-filter .3s;
+    border-bottom:1px solid transparent}
+  .top.is-scrolled{background:rgba(244,241,234,.72);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-color:var(--line)}
+  .top.is-hidden{transform:translateY(-100%)}
+  .top__in{height:100%;width:min(1280px,100% - 40px);margin-inline:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+  .logo{justify-self:start;font-family:var(--serif);font-size:25px;line-height:1;text-decoration:none;white-space:nowrap}
+  .logo span{font-style:italic;color:var(--muted)}
+  .menu{display:flex;gap:4px}
+  .menu a{position:relative;padding:8px 14px;font-size:14px;font-weight:500;text-decoration:none;color:var(--muted);transition:color .2s}
+  .menu a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .menu a:hover{color:var(--ink)}
+  .menu a:hover::after{transform:scaleX(1);transform-origin:left}
+  .top__end{justify-self:end;display:flex;align-items:center;gap:14px}
+  .disponible{display:none;font-size:13px;color:var(--muted);white-space:nowrap}
+  .wa{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px 0 14px;border-radius:99px;background:var(--ink);color:var(--bg);
+    font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,transform .15s}
+  .wa:hover{background:#000}
+  .wa:active{transform:scale(.97)}
+  .dot{position:relative;width:8px;height:8px;border-radius:50%;background:#34a853;flex:none}
+  .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #34a853;opacity:0;animation:latido 2.4s ease-out infinite}
+  @keyframes latido{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+  .wa__corto{display:none}
+  .burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;position:relative;color:var(--ink)}
+  .burger i{position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;transition:transform .4s cubic-bezier(.7,0,.2,1)}
+  .burger i:first-child{top:16px}
+  .burger i:last-child{top:24px}
+  .burger[aria-expanded="true"] i:first-child{transform:translateY(4px) rotate(45deg)}
+  .burger[aria-expanded="true"] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+  /* Panel móvil a pantalla completa */
+  .panel{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;
+    padding:calc(72px + 32px) 24px 32px;clip-path:inset(0 0 100% 0);visibility:hidden;
+    transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+  .panel.is-open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+  .panel nav{display:grid;gap:6px}
+  .panel nav a{display:block;overflow:hidden;font-family:var(--serif);font-size:clamp(44px,13vw,64px);line-height:1.05;text-decoration:none}
+  .panel nav a span{display:block;transform:translateY(105%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .panel.is-open nav a span{transform:none}
+  .panel.is-open nav a:nth-child(1) span{transition-delay:.18s}
+  .panel.is-open nav a:nth-child(2) span{transition-delay:.24s}
+  .panel.is-open nav a:nth-child(3) span{transition-delay:.30s}
+  .panel.is-open nav a:nth-child(4) span{transition-delay:.36s}
+  .panel__pie{display:grid;gap:14px;opacity:0;transition:opacity .4s .4s}
+  .panel.is-open .panel__pie{opacity:1}
+  .panel__pie .wa{justify-content:center;height:52px;font-size:15px}
+  .panel__pie p{font-size:14px;color:var(--muted)}
+
+  /* ===== Portada (rediseño) ===== */
+  .portada{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;padding:calc(72px + 40px) 0 48px;display:flex;align-items:center}
+  .portada__in{width:min(1280px,100% - 40px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center}
+  .etiqueta{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--muted)}
+  .etiqueta::before{content:"";width:28px;height:1px;background:var(--accent)}
+  .titular{font-family:var(--serif);font-weight:400;font-size:clamp(54px,8.6vw,136px);line-height:.92;letter-spacing:-.025em;margin:22px 0 0;max-width:none}
+  .titular .l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+  .titular .l > span{display:block}
+  .titular em{color:var(--accent);padding-right:.04em}
+  .portada .lead{margin-top:26px;max-width:44ch}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
   .cta{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--ink);transition:background .2s,color .2s}
   .cta.dark{background:var(--ink);color:var(--bg)}
   .cta.dark:hover{background:#000}
@@ -55,6 +111,58 @@
   .fact + .fact{padding-left:24px;border-left:1px solid var(--line)}
   .fact b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1}
   .fact span{font-size:14px;color:var(--muted)}
+
+  /* Degradado animado de fondo */
+  .fondo{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .fondo i{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+  .fondo .b1{width:56vw;height:56vw;max-width:820px;max-height:820px;right:-12vw;top:-8vw;background:radial-gradient(closest-side,rgba(194,70,28,.55),rgba(194,70,28,0))}
+  .fondo .b2{width:40vw;height:40vw;max-width:600px;max-height:600px;right:18vw;bottom:-18vw;background:radial-gradient(closest-side,rgba(240,164,110,.6),rgba(240,164,110,0))}
+  .fondo .b3{width:30vw;height:30vw;left:-10vw;top:30%;background:radial-gradient(closest-side,rgba(232,196,160,.55),rgba(232,196,160,0))}
+
+  /* Elemento visual: móvil con la demo */
+  .visual{position:relative;display:grid;justify-items:center;gap:16px}
+  .movil{display:block;position:relative;width:min(300px,72vw,calc((100svh - 270px) * .462));min-width:220px;aspect-ratio:390/844;border-radius:46px;padding:10px;background:#1b1a1d;text-decoration:none;
+    box-shadow:inset 0 0 0 1.5px #3a383d,0 40px 80px -40px rgba(60,25,10,.5);transform:rotate(-4deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .movil:hover{transform:rotate(-2deg) translateY(-6px)}
+  .movil::before{content:"";position:absolute;z-index:2;top:20px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:99px;background:#0d0c0e}
+  .movil img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:36px}
+  .visual__pie{font-size:13px;color:var(--muted)}
+  .visual__pie a{color:var(--ink);text-underline-offset:3px}
+
+  /* Indicador de scroll */
+  .desliza{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:grid;justify-items:center;gap:10px;font-size:12px;font-weight:500;color:var(--muted);text-decoration:none}
+  .desliza i{position:relative;width:1px;height:44px;background:var(--line);overflow:hidden}
+  .desliza i::after{content:"";position:absolute;left:0;top:0;width:1px;height:16px;background:var(--ink);animation:baja 1.8s cubic-bezier(.6,0,.3,1) infinite}
+  @keyframes baja{0%{transform:translateY(-16px)}100%{transform:translateY(44px)}}
+
+  /* Estado inicial de las animaciones (solo si hay JS y movimiento permitido) */
+  .anim .titular .l > span{transform:translateY(108%)}
+  .anim [data-entra]{opacity:0;transform:translateY(18px)}
+
+  @media (min-width:1180px){ .disponible{display:inline-flex;align-items:center;gap:8px} }
+  @media (max-width:960px){
+    .menu{display:none}
+    .top__in{grid-template-columns:1fr auto}
+    .burger{display:block}
+    .wa__largo{display:none}
+    .wa__corto{display:inline}
+    .wa{height:42px;padding:0 14px 0 12px}
+    .portada{padding:calc(72px + 24px) 0 40px;display:block}
+    .portada__in{grid-template-columns:1fr;gap:56px}
+    .portada__texto{min-height:calc(100svh - 72px - 64px);display:flex;flex-direction:column;justify-content:center;position:relative;padding-bottom:88px}
+    .desliza{bottom:0}
+    .portada > .desliza{display:none}
+    .fondo .b1{width:120vw;height:120vw;right:-60vw;top:-30vw}
+    .movil{width:min(300px,72vw)}
+    .fondo .b2{width:90vw;height:90vw;right:auto;left:-30vw;bottom:-60vw}
+    .movil{transform:rotate(-3deg)}
+  }
+  @media (min-width:961px){ .portada__texto .desliza{display:none} }
+  @media (prefers-reduced-motion:reduce){
+    .top,.panel,.panel nav a span,.panel__pie,.movil,.menu a::after{transition:none}
+    .dot::after,.desliza i::after{animation:none}
+    .desliza i::after{transform:translateY(14px)}
+  }
 
   /* Trabajos */
   .work{padding:56px 0 40px}
@@ -123,7 +231,13 @@
   .step p{color:var(--muted);font-size:15px}
 
   /* Contacto */
-  .contact{background:var(--ink);color:var(--bg);border-radius:22px;padding:clamp(40px,6vw,72px);margin-bottom:56px}
+  .contact{background:var(--ink);color:var(--bg);border-radius:22px;padding:clamp(40px,6vw,72px);margin-bottom:56px;
+    display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,5vw,64px);align-items:end}
+  .contact .btn{color:var(--bg)}
+  .contact .btn.primary{color:var(--ink)}
+  footer .redes{display:flex;gap:18px;flex-wrap:wrap}
+  footer .redes a{color:inherit;text-decoration:none}
+  footer .redes a:hover{color:var(--ink)}
   .contact h2{color:var(--bg)}
   .contact h2 em{color:#e0a07e}
   .contact p{color:#b9b4aa;margin-top:16px;max-width:44ch}
@@ -161,33 +275,71 @@
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="#">Rodrigo <span>· webs</span></a>
-    <nav class="nav" aria-label="Secciones">
+<header class="top" id="top">
+  <div class="top__in">
+    <a class="logo" href="#inicio">Rodrigo <span>· webs</span></a>
+    <nav class="menu" aria-label="Principal">
       <a href="#trabajos">Trabajos</a>
-      <a href="#carta-qr">Carta QR</a>
-      <a href="#como-trabajo">Cómo trabajo</a>
+      <a href="#carta-qr">Servicios</a>
+      <a href="#como-trabajo">Proceso</a>
+      <a href="#contacto">Contacto</a>
     </nav>
-    <span class="avail">Disponible<span class="avail-long">&nbsp;para proyectos</span></span>
+    <div class="top__end">
+      <span class="disponible"><span class="dot" aria-hidden="true"></span>Disponible para proyectos</span>
+      <a class="wa" href="https://wa.me/34608706199" target="_blank" rel="noopener">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="wa__largo">Escríbeme por WhatsApp</span><span class="wa__corto">WhatsApp</span>
+        <span class="sr-only">(disponible para proyectos)</span>
+      </a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="panel" aria-label="Abrir menú"><i></i><i></i></button>
+    </div>
   </div>
 </header>
 
+<div class="panel" id="panel" aria-label="Menú" role="dialog" aria-modal="true">
+  <nav>
+    <a href="#trabajos"><span>Trabajos</span></a>
+    <a href="#carta-qr"><span>Servicios</span></a>
+    <a href="#como-trabajo"><span>Proceso</span></a>
+    <a href="#contacto"><span>Contacto</span></a>
+  </nav>
+  <div class="panel__pie">
+    <p><span class="dot" aria-hidden="true" style="display:inline-block;margin-right:8px"></span>Disponible para proyectos</p>
+    <a class="wa" href="https://wa.me/34608706199" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Escríbeme por WhatsApp</a>
+  </div>
+</div>
+
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <span class="eyebrow">Bares, restaurantes y tiendas · Fuenlabrada y alrededores</span>
-      <div class="hero-grid">
-        <h1>Webs que traen <em>clientes</em> a tu negocio.</h1>
-        <div>
-          <p class="lead">Diseño y programo webs rápidas y claras en el móvil, con lo que tus clientes buscan: carta, horario, teléfono y cómo llegar. Te enseño una demo de tu negocio antes de pagar nada.</p>
-          <div class="ctas">
-            <a class="cta dark" href="#trabajos">Ver trabajos <span aria-hidden="true">↓</span></a>
-            <a class="cta" href="#como-trabajo">Cómo trabajo</a>
-          </div>
+  <section class="portada" id="inicio">
+    <div class="fondo" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+    <div class="portada__in">
+      <div class="portada__texto">
+        <span class="etiqueta" data-entra>Bares, restaurantes y tiendas · Fuenlabrada y alrededores</span>
+        <h1 class="titular">
+          <span class="l"><span>Webs que traen</span></span>
+          <span class="l"><span><em>clientes</em> a tu</span></span>
+          <span class="l"><span>negocio.</span></span>
+        </h1>
+        <p class="lead" data-entra>Webs rápidas y claras en el móvil, con carta, horario y cómo llegar. Te enseño una demo de tu negocio antes de pagar nada.</p>
+        <div class="ctas" data-entra>
+          <a class="cta dark" href="#trabajos">Ver trabajos <span aria-hidden="true">↓</span></a>
+          <a class="cta" href="#como-trabajo">Cómo trabajo</a>
         </div>
+        <a class="desliza" href="#trabajos" data-entra><span>Desliza</span><i aria-hidden="true"></i></a>
+      </div>
+
+      <!-- TODO (foto): para usar tu foto en vez del móvil, sustituye el <a class="movil"> por
+           <img class="foto" src="img/rodrigo.webp" alt="Rodrigo" width="..." height="..."> -->
+      <div class="visual" data-parallax data-entra>
+        <a class="movil" href="boina-y-copa/" aria-label="Abrir la demo de Boina y Copa">
+          <img src="img/boina-y-copa-movil.webp" width="585" height="1266" alt="Demo de la web de Boina y Copa vista en un móvil" fetchpriority="high">
+        </a>
+        <p class="visual__pie">Demo en el móvil: <a href="boina-y-copa/">Boina y Copa</a></p>
       </div>
     </div>
+
+    <a class="desliza" href="#trabajos" data-entra><span>Desliza</span><i aria-hidden="true"></i></a>
   </section>
 
   <section class="work" id="trabajos">
@@ -290,8 +442,17 @@
 
   <section class="wrap" id="contacto">
     <div class="contact">
-      <h2>¿Hacemos la <em>de tu negocio</em>?</h2>
-      <p>Escríbeme por donde hayas visto este enlace, cuéntame qué negocio tienes y te preparo una demo gratis, sin compromiso.</p>
+      <div>
+        <h2>¿Hacemos la <em>de tu negocio</em>?</h2>
+        <p>Escríbeme, cuéntame qué negocio tienes y te preparo una demo gratis, sin compromiso.</p>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="https://wa.me/34608706199" target="_blank" rel="noopener">WhatsApp · +34 608 706 199 <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.instagram.com/rodri_fnl/" target="_blank" rel="noopener">Instagram · @rodri_fnl <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/rodrigo-granizo-cieza-69457a424/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.fiverr.com/rodrigo_fnl" target="_blank" rel="noopener">Fiverr <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://github.com/granizocieza-cmyk" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </section>
 </main>
@@ -299,9 +460,114 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Rodrigo · Fuenlabrada, Madrid</span>
+    <nav class="redes" aria-label="Redes">
+      <a href="https://www.instagram.com/rodri_fnl/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/rodrigo-granizo-cieza-69457a424/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.fiverr.com/rodrigo_fnl" target="_blank" rel="noopener">Fiverr</a>
+      <a href="https://github.com/granizocieza-cmyk" target="_blank" rel="noopener">GitHub</a>
+    </nav>
     <span>Los negocios de las demos son ficticios.</span>
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var top = document.getElementById('top');
+  var burger = document.getElementById('burger');
+  var panel = document.getElementById('panel');
+  var main = document.querySelector('main');
+  var lenis = null;
+
+  /* --- Scroll suave --- */
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.1 });
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+    }
+    // anclas internas con Lenis
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href');
+        var dest = id.length > 1 && document.querySelector(id);
+        if (!dest) return;
+        e.preventDefault();
+        cerrarPanel();
+        lenis.scrollTo(dest, { offset: -72 });
+      });
+    });
+  }
+
+  /* --- Cabecera: fondo al hacer scroll, se oculta al bajar y vuelve al subir --- */
+  var lastY = scrollY;
+  function onScroll() {
+    var y = scrollY;
+    top.classList.toggle('is-scrolled', y > 12);
+    if (!panel.classList.contains('is-open')) {
+      top.classList.toggle('is-hidden', y > lastY && y > 160);
+    }
+    lastY = y;
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* --- Menú móvil --- */
+  function abrirPanel() {
+    panel.classList.add('is-open');
+    burger.setAttribute('aria-expanded', 'true');
+    burger.setAttribute('aria-label', 'Cerrar menú');
+    main.inert = true;
+    if (lenis) lenis.stop(); else document.body.style.overflow = 'hidden';
+    setTimeout(function () { panel.querySelector('a').focus({ preventScroll: true }); }, 50);
+  }
+  function cerrarPanel() {
+    if (!panel.classList.contains('is-open')) return;
+    panel.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Abrir menú');
+    main.inert = false;
+    if (lenis) lenis.start(); else document.body.style.overflow = '';
+  }
+  burger.addEventListener('click', function () {
+    panel.classList.contains('is-open') ? cerrarPanel() : abrirPanel();
+  });
+  panel.addEventListener('click', function (e) { if (e.target.closest('a') && !lenis) cerrarPanel(); });
+  addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && panel.classList.contains('is-open')) { cerrarPanel(); burger.focus(); }
+  });
+  matchMedia('(min-width: 961px)').addEventListener('change', cerrarPanel);
+
+  /* --- Animaciones --- */
+  if (reduce || !window.gsap) { document.documentElement.classList.remove('anim'); return; }
+
+  var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  tl.to('.titular .l > span', { y: 0, duration: 1.3, stagger: 0.12 }, 0.15)
+    .to('.etiqueta[data-entra]', { opacity: 1, y: 0, duration: 1 }, 0.05)
+    .to('.portada__texto [data-entra]:not(.etiqueta)', { opacity: 1, y: 0, duration: 1, stagger: 0.1 }, 0.6)
+    .to('.visual[data-entra]', { opacity: 1, y: 0, duration: 1.4 }, 0.45)
+    .to('.portada > .desliza', { opacity: 1, y: 0, duration: 1 }, 1);
+
+  // degradado que se mueve despacio
+  gsap.to('.fondo .b1', { xPercent: -14, yPercent: 10, scale: 1.12, duration: 14, ease: 'sine.inOut', repeat: -1, yoyo: true });
+  gsap.to('.fondo .b2', { xPercent: 18, yPercent: -12, scale: 0.9, duration: 11, ease: 'sine.inOut', repeat: -1, yoyo: true });
+  gsap.to('.fondo .b3', { xPercent: 20, yPercent: 14, duration: 17, ease: 'sine.inOut', repeat: -1, yoyo: true });
+
+  // parallax ligero del móvil
+  if (window.ScrollTrigger) {
+    gsap.to('[data-parallax]', {
+      yPercent: -12, ease: 'none',
+      scrollTrigger: { trigger: '.portada', start: 'top top', end: 'bottom top', scrub: true }
+    });
+  }
+});
+</script>
 </body>
 </html>
