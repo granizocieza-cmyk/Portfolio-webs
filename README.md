@@ -1,5 +1,5 @@
 # Rodrigo · Webs para negocios locales
 
-Portfolio de webs para bares, restaurantes y tiendas.
+Portfolio de webs para bares, restaurantes, cafeterias y tiendas.
 
 👉 https://granizocieza-cmyk.github.io/
