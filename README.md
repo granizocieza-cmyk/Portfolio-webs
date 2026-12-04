@@ -8,6 +8,7 @@ Portfolio de webs para bares, restaurantes, cafeterías y tiendas.
 
 - [Boina y Copa](https://granizocieza-cmyk.github.io/Portfolio-webs/boina-y-copa/): web y carta QR de un bar.
 - [Arvelo](https://granizocieza-cmyk.github.io/Portfolio-webs/arvelo/): web de una tienda de material eléctrico.
+- [SkyLux](https://granizocieza-cmyk.github.io/skylux-web/): web de una startup de inspección fotovoltaica con drones (proyecto académico). [Código](https://github.com/granizocieza-cmyk/skylux-web).
 
 ## Contacto
 
