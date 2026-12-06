@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambrola | Brunch, café de especialidad y horno propio</title>
+<meta name="description" content="Brunch todo el día, café de especialidad y dulces recién horneados. Para desayunar sin prisa o quedarse un rato más.">
+<meta name="theme-color" content="#F5F3EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..500,0..100&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="bodegon.webp">
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+</script>
+<style>
+  :root {
+    --crema: #F5F3EA;
+    --blanco: #FAF9F4;
+    --beige: #E8E2D5;
+    --salvia: #B7C7A6;
+    --espresso: #30221D;
+    --tinta-2: rgb(48 34 29 / .72);
+    --linea: rgb(48 34 29 / .16);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --m: clamp(1.25rem, 4vw, 3.5rem);
+    --g: 24px;
+    --sec: clamp(5rem, 11vw, 10rem);
+    --grano: clamp(120px, 14vw, 220px) 8px 8px 8px;
+    --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --sans: "Instrument Sans", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body {
+    background: var(--crema);
+    color: var(--espresso);
+    font: 400 1.0625rem/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 380; font-variation-settings: "SOFT" 60, "WONK" 0; }
+  .logo, .frase, .direccion, .panel nav a, .panel nav button { font-variation-settings: "SOFT" 60, "WONK" 0; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--m); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); }
+  .salto { position: absolute; left: -999px; }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .salto:focus { left: var(--m); top: .75rem; z-index: 100; background: var(--espresso); color: var(--crema); padding: .6rem 1rem; border-radius: 999px; }
+
+  /* ---------- Botones y enlaces ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: .95rem 1.75rem; border-radius: 999px;
+    font: 500 1rem/1 var(--sans); letter-spacing: .005em;
+    border: 1px solid transparent; background-color: transparent; color: inherit;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .16s var(--ease);
+    cursor: pointer; white-space: nowrap;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-main { background: var(--espresso); color: var(--crema); }
+  .btn-borde { border-color: var(--linea); }
+  .btn-claro { border-color: rgb(245 243 234 / .35); color: var(--crema); }
+  .btn-sm { padding: .7rem 1.25rem; font-size: .9375rem; }
+  .enlace {
+    position: relative; font-weight: 500; padding-block: .25rem;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    transition: background-size .45s var(--ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-main:hover { background: var(--salvia); color: var(--espresso); }
+    .btn-borde:hover { background: var(--beige); border-color: var(--beige); }
+    .btn-claro:hover { background: var(--crema); color: var(--espresso); border-color: var(--crema); }
+    .enlace { background-size: 0 1px; background-position: 100% 100%; }
+    .enlace:hover { background-size: 100% 1px; background-position: 0 100%; }
+    .enlace.subrayado { background-size: 100% 1px; }
+    .enlace.subrayado:hover { background-size: 0 1px; background-position: 100% 100%; }
+    .foto:hover img { transform: scale(1.04); }
+  }
+
+  /* ---------- Fotos ---------- */
+  .foto { position: relative; overflow: hidden; border-radius: 6px; background: var(--beige); }
+  .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+
+  /* ---------- Cabecera ---------- */
+  .cabecera {
+    position: fixed; inset: 0 0 auto; z-index: 50; padding-inline: 12px;
+    color: var(--crema); background: rgb(245 243 234 / 0);
+    transition: background-color .3s, box-shadow .3s, color .3s;
+  }
+  /* Al bajar, la barra flota con el mismo margen y radio que el marco del hero: nunca asoma una franja crema */
+  .cabecera::before { content: ""; position: absolute; z-index: -1; inset: 6px 12px; border-radius: 22px; background: rgb(48 34 29 / .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 12px 30px -16px rgb(28 19 16 / .55); opacity: 0; transform: translateY(-8px); transition: opacity .3s var(--ease), transform .4s var(--ease); pointer-events: none; }
+  .cabecera.con-fondo::before { opacity: 1; transform: none; }
+  body.menu-abierto .cabecera::before { opacity: 0; }
+  body.menu-abierto .cabecera { color: var(--espresso); background: rgb(245 243 234 / .97); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--linea); }
+  .cabecera .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; height: 92px; }
+  .cabecera .btn-sm { padding: .85rem 1.6rem; font-size: 1rem; }
+  .cab-acciones { display: flex; gap: .6rem; justify-self: end; }
+  .cab-acciones:empty { display: none; }
+  .cabecera::after { content: ""; position: absolute; left: calc(12px + var(--m)); right: calc(12px + var(--m)); bottom: 0; height: 1px; background: currentColor; opacity: .18; transition: opacity .3s; }
+  .cabecera.con-fondo::after, body.menu-abierto .cabecera::after { opacity: 0; }
+  .cabecera .btn-borde { border-color: currentColor; color: inherit; }
+  @media (hover: hover) and (pointer: fine) { .cabecera .btn-borde:hover { background: var(--crema); border-color: var(--crema); color: var(--espresso); } }
+  .logo { font: 420 1.9rem/1 var(--serif); letter-spacing: -.02em; }
+  .menu { display: flex; align-items: center; gap: 2.5rem; font-size: 1.0625rem; font-weight: 500; white-space: nowrap; }
+  .menu button { background-image: linear-gradient(currentColor, currentColor); border: 0; padding: .25rem 0; font: inherit; color: inherit; cursor: pointer; background-color: transparent; }
+  .menu .activo { background-size: 100% 1px !important; background-position: 0 100% !important; }
+  .panel nav button { background: none; border: 0; padding: .2rem 0; font: 400 2.5rem/1.2 var(--serif); color: inherit; text-align: left; cursor: pointer; }
+  .panel nav .activo { font-style: italic; }
+  .menu-btn { display: none; }
+  .panel { display: none; }
+
+  /* ---------- Hero ----------
+     Estructura de las webs del estudio (Boina y Copa, SkyLux): foto a sangre dentro de un marco redondeado,
+     nombre grande, una frase y botones de acción (carta, cómo llegar, horario, contacto, Instagram). */
+  .hero { padding: 12px; }
+  .hero-marco {
+    position: relative; overflow: hidden; isolation: isolate; align-items: stretch !important;
+    min-height: max(620px, calc(100svh - 24px)); border-radius: 28px;
+    display: flex; align-items: flex-end;
+    background: var(--espresso); color: var(--crema);
+  }
+  /* La foto se funde con el fondo espresso: sirve igual con fotos verticales, cuadradas o apaisadas */
+  .hero-foto {
+    position: absolute; top: 0; right: 0; bottom: 0; width: 66%; z-index: -2;
+    border-radius: 0; background: var(--espresso);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 42%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 42%);
+  }
+  .hero-foto img { object-position: center 62%; }
+  .hero-marco::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(90deg, rgb(48 34 29 / .35) 30%, rgb(48 34 29 / 0) 60%),
+      linear-gradient(0deg, rgb(48 34 29 / .7) 0%, rgb(48 34 29 / 0) 30%),
+      linear-gradient(180deg, rgb(48 34 29 / .4) 0%, rgb(48 34 29 / 0) 20%);
+  }
+  .hero-cont { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; padding-top: 128px; padding-bottom: clamp(1.75rem, 4vh, 2.5rem); }
+  .hero-texto { max-width: 760px; margin-block: auto; padding-block: 1.5rem 2.5rem; }
+  .hero-etiqueta {
+    display: flex; align-items: center; gap: 1rem;
+    font: 600 .75rem/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgb(245 243 234 / .78);
+  }
+  .hero-etiqueta::before { content: ""; width: 40px; height: 1px; background: currentColor; opacity: .7; }
+  .hero h1 {
+    margin-top: 1.5rem; margin-left: -.05em;
+    font-size: clamp(4.75rem, 12vw, 11.25rem); font-weight: 340; line-height: .86; letter-spacing: -.045em;
+    font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144;
+  }
+  .hero-desc {
+    margin-top: 1.75rem; max-width: 30ch;
+    font: italic 300 clamp(1.25rem, 1.6vw, 1.5rem)/1.45 var(--serif); font-variation-settings: "SOFT" 50, "WONK" 0, "opsz" 24;
+    color: rgb(245 243 234 / .88);
+  }
+  .hero-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 2.5rem; }
+  .hero-acciones .btn { padding: 1.05rem 1.9rem; font-size: 1rem; }
+  .flecha { display: inline-block; margin-left: .55rem; transition: transform .3s var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .btn:hover .flecha { transform: translateX(4px); } }
+  .hero-destacados {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem;
+    max-width: 820px; margin: 0; padding: 1.25rem 0 0; list-style: none;
+    border-top: 1px solid rgb(245 243 234 / .2);
+  }
+  .hero-destacados li { display: flex; align-items: baseline; gap: .75rem; font-size: .9375rem; font-weight: 500; color: rgb(245 243 234 / .86); }
+  .hero-destacados b { font: italic 400 .9375rem/1 var(--serif); color: var(--salvia); }
+  /* Grano sutil: quita el aspecto plano de pantalla */
+  .hero-marco::after {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .btn svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .btn-crema { background: var(--crema); color: var(--espresso); gap: .6rem; }
+  .btn-vidrio {
+    gap: .55rem; color: var(--crema);
+    background: rgb(245 243 234 / .1); border-color: rgb(245 243 234 / .3);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-crema:hover { background: var(--salvia); }
+    .btn-vidrio:hover { background: rgb(245 243 234 / .22); border-color: rgb(245 243 234 / .5); }
+  }
+
+  /* ---------- Ventanas (horario y contacto) ---------- */
+  .ventana {
+    width: min(460px, calc(100% - 2rem)); max-height: calc(100svh - 2rem);
+    padding: 2rem 2rem 1.75rem; border: 0; border-radius: 22px;
+    background: var(--blanco); color: var(--espresso);
+  }
+  .ventana::backdrop { background: rgb(28 19 16 / .55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  /* Entra en 300 ms y sale en 180 ms; transiciones (no keyframes) para que se pueda interrumpir */
+  .ventana, .ventana::backdrop {
+    opacity: 0;
+    transition: opacity .18s var(--ease), transform .18s var(--ease), overlay .18s allow-discrete, display .18s allow-discrete;
+  }
+  .ventana { transform: translateY(8px) scale(.98); }
+  .ventana[open], .ventana[open]::backdrop { opacity: 1; transform: none; transition-duration: .3s; }
+  @starting-style {
+    .ventana[open], .ventana[open]::backdrop { opacity: 0; }
+    .ventana[open] { transform: translateY(12px) scale(.98); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ventana, .ventana[open] { transform: none; }
+    @starting-style { .ventana[open] { transform: none; } }
+  }
+  .ventana-cab { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+  .ventana h2 { font-size: 2.25rem; line-height: 1.05; }
+  .ventana-estado { margin-top: .4rem; color: var(--tinta-2); font-size: .9375rem; }
+  .cerrar {
+    flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--beige); border: 0; color: var(--espresso); cursor: pointer; font-size: 1.25rem; line-height: 1;
+    transition: transform .16s var(--ease);
+  }
+  .cerrar:active { transform: scale(.94); }
+  .ventana .horario { margin-top: 1.5rem; padding-top: 0; }
+  .ventana-ancha { width: min(880px, calc(100% - 2rem)); }
+  .ventana-carta { margin-top: 1.5rem; }
+  .ventana-carta .carta-tabs { margin-bottom: 1.25rem; position: sticky; top: -2rem; z-index: 1; padding-block: .75rem; margin-top: -.75rem; background: var(--blanco); }
+  .ventana-carta .carta-panel { column-gap: 2.5rem; }
+  .contacto-lista { display: grid; gap: .6rem; margin-top: 1.5rem; }
+  .contacto-lista .btn { justify-content: flex-start; gap: .75rem; padding: 1rem 1.25rem; }
+  .contacto-lista .btn span { margin-left: auto; color: var(--tinta-2); font-weight: 400; }
+  .contacto-lista .btn-main span { color: rgb(245 243 234 / .7); }
+
+  /* ---------- Secciones comunes ---------- */
+  .seccion { padding-block: var(--sec); }
+  .blanco { background: var(--blanco); }
+  .oscuro { background: var(--espresso); color: var(--crema); }
+  .oscuro .tinta-2 { color: rgb(245 243 234 / .7); }
+  h2 { font-size: clamp(2.4rem, 4.6vw, 4.5rem); line-height: 1.02; letter-spacing: -.028em; font-weight: 340; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144; }
+  .ventana h2 { letter-spacing: -.015em; font-weight: 380; }
+  .cabeza .ojo + h2, .visita-texto .ojo + h2 { margin-top: 1.25rem; }
+  .oscuro .ojo { color: rgb(245 243 234 / .62); }
+  .cabeza p { text-wrap: pretty; }
+  h3 { font-size: clamp(1.5rem, 2vw, 1.9rem); line-height: 1.15; }
+  .tinta-2 { color: var(--tinta-2); }
+  .cabeza { align-items: end; margin-bottom: clamp(3rem, 6vw, 5rem); }
+  .cabeza > div { grid-column: 1 / 8; }
+  .cabeza p { grid-column: 8 / 12; max-width: 42ch; }
+
+  /* Esencia */
+  h2, .frase { text-wrap: balance; }
+  .rituales p, .esencia-cab .frase { text-wrap: pretty; }
+  /* La cursiva de Fraunces trae letras «wonky» (h, n, m curvadas): se desactivan */
+  em, i, figcaption, .sello b, .rituales li::before, .hero-destacados b { font-variation-settings: "SOFT" 50, "WONK" 0; }
+  .visita-estado { display: flex; align-items: center; gap: .6rem; margin-top: 1rem; font: 400 clamp(1.25rem, 1.7vw, 1.5rem)/1.25 var(--serif); }
+  .visita-estado { font-variation-settings: "SOFT" 60, "WONK" 0; }
+  .visita-estado i { flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: #B4523A; }
+  .visita-estado.abierto i { background: #5E8A4E; box-shadow: 0 0 0 0 rgb(94 138 78 / .45); }
+  .anim .visita-estado.abierto i { animation: latido 2.4s var(--ease) infinite; }
+  @keyframes latido { 70% { box-shadow: 0 0 0 .5rem rgb(94 138 78 / 0); } 100% { box-shadow: 0 0 0 0 rgb(94 138 78 / 0); } }
+  .horario-bloque { position: relative; }
+  .ancla { position: absolute; top: -7.5rem; }
+  .visita-estado { margin: 1rem 0 1.25rem; font-size: 1.25rem; color: var(--espresso); }
+  .ojo { display: flex; align-items: center; gap: 1rem; font: 600 .75rem/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-2); }
+  .ojo::before { content: ""; width: 2.5rem; height: 1px; background: currentColor; opacity: .6; }
+  .esencia-cab { align-items: end; }
+  .esencia-cab > div { grid-column: 1 / 8; }
+  .esencia-cab h2 { margin-top: 1.5rem; font-size: clamp(2.6rem, 5.2vw, 5rem); line-height: 1; letter-spacing: -.03em; font-weight: 340; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144; }
+  .esencia-cab .frase { grid-column: 9 / 13; font: italic 300 clamp(1.125rem, 1.4vw, 1.3125rem)/1.5 var(--serif); font-variation-settings: "SOFT" 50, "WONK" 0, "opsz" 24; color: var(--tinta-2); }
+  .esencia-cuerpo { margin-top: clamp(3.5rem, 7vw, 6rem); align-items: start; }
+  .esencia-a { grid-column: 1 / 7; position: relative; margin: 0; }
+  .esencia-a .foto { aspect-ratio: 4 / 5; }
+  .esencia-a figcaption, .esencia-b figcaption { margin-top: .9rem; font: italic 400 .9375rem/1.4 var(--serif); color: var(--tinta-2); }
+  .sello { position: absolute; z-index: 2; top: clamp(2rem, 5vw, 4rem); right: calc(clamp(3.25rem, 5vw, 4.5rem) * -1); width: clamp(6.5rem, 9vw, 8.5rem); aspect-ratio: 1; border-radius: 50%; background: var(--salvia); color: var(--espresso); display: grid; place-items: center; box-shadow: 0 0 0 8px var(--blanco); }
+  .sello svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sello text { font: 600 9.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; fill: currentColor; }
+  .sello b { font: italic 400 clamp(1.5rem, 2.2vw, 2rem)/1 var(--serif); }
+  .anim .sello svg { animation: girar 28s linear infinite; }
+  @keyframes girar { to { transform: rotate(1turn); } }
+  .esencia-lado { grid-column: 8 / 13; display: grid; gap: clamp(2.5rem, 4vw, 3.5rem); padding-top: clamp(4rem, 9vw, 8rem); }
+  .esencia-b { margin: 0; width: min(100%, 360px); justify-self: end; }
+  .esencia-b .foto { aspect-ratio: 1; }
+  .rituales { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+  .rituales li { display: grid; grid-template-columns: 3rem 1fr; gap: .35rem 0; padding-block: 1.35rem; border-top: 1px solid var(--linea); counter-increment: r; }
+  .rituales li:last-child { border-bottom: 1px solid var(--linea); }
+  .rituales li::before { content: "0" counter(r); grid-row: span 2; font: italic 400 1rem/1.9 var(--serif); color: var(--tinta-2); }
+  .rituales h3 { font-size: clamp(1.4rem, 1.8vw, 1.75rem); line-height: 1.15; }
+  .rituales p { color: var(--tinta-2); max-width: 38ch; }
+
+  /* Favoritos */
+  .pieza-tit { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; }
+  .pieza-tit h3 { margin-top: 0 !important; }
+  .pieza-precio { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; color: rgb(245 243 234 / .85); }
+
+  /* Carta */
+  .carta-tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .carta-tabs [role="tab"] { background: none; color: var(--espresso); border-color: var(--linea); }
+  .carta-tabs [role="tab"][aria-selected="true"] { background: var(--espresso); color: var(--crema); border-color: var(--espresso); }
+  .carta-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .carta-panel[hidden] { display: none; }
+  .plato { display: grid; grid-template-columns: 1fr auto; gap: .3rem 1.25rem; padding-block: 1.15rem; border-top: 1px solid var(--linea); }
+  .plato h3 { font-size: clamp(1.2rem, 1.5vw, 1.4rem); line-height: 1.25; }
+  .plato .precio { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: .15rem; }
+  .plato p { grid-column: 1 / -1; color: var(--tinta-2); font-size: .9375rem; line-height: 1.5; max-width: 52ch; }
+  .plato .tag { display: inline-block; margin-left: .5rem; padding: .15rem .55rem; border-radius: 999px; background: var(--salvia); font: 500 .75rem/1.4 var(--sans); vertical-align: .2em; }
+  .carta-nota { margin-top: 2rem; font-size: .875rem; color: var(--tinta-2); }
+  @media (hover: hover) and (pointer: fine) { .carta-tabs [role="tab"]:not([aria-selected="true"]):hover { background: var(--beige); border-color: var(--beige); } }
+
+  /* Selección */
+  .seleccion .cabeza p { color: rgb(245 243 234 / .7); }
+  .sel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3rem, 5vw, 4rem) var(--g); }
+  .pieza h3 { margin-top: 1.25rem; }
+  .pieza p { margin-top: .5rem; max-width: 38ch; color: rgb(245 243 234 / .7); }
+  .pieza-a { grid-column: 1 / 8; grid-row: 1 / 3; }
+  .pieza-a .foto { aspect-ratio: 4 / 5; }
+  .pieza-b { grid-column: 8 / 13; grid-row: 1; }
+  .pieza-b .foto { aspect-ratio: 5 / 4; }
+  .pieza-c { grid-column: 8 / 13; grid-row: 2; align-self: end; }
+  .pieza-c .foto { aspect-ratio: 5 / 4; }
+
+  /* Visítanos */
+  .visita .grid { align-items: stretch; }
+  .visita-texto { grid-column: 1 / 6; display: flex; flex-direction: column; justify-content: center; }
+  .direccion { font: 400 clamp(1.6rem, 2.4vw, 2.25rem)/1.25 var(--serif); margin-top: 2rem; max-width: 20ch; text-wrap: balance; }
+  .visita-acciones { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.75rem; margin-bottom: 2.5rem; }
+  .visita-acciones .btn { gap: .55rem; }
+  .direccion .enlace { font-weight: 400; background-size: 100% 1px; }
+  .horario { margin-top: auto; width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  .horario caption { text-align: left; font-weight: 500; padding-bottom: .75rem; }
+  .horario caption span { font-weight: 400; margin-left: .5rem; }
+  .horario th, .horario td { padding: .65rem .75rem; border-top: 1px solid var(--linea); text-align: left; font-weight: 400; }
+  .horario td { text-align: right; font-variant-numeric: tabular-nums; }
+  .horario tr.hoy { background: var(--beige); }
+  .horario tr.hoy th, .horario tr.hoy td { font-weight: 500; border-top-color: transparent; }
+  .horario tr.hoy + tr th, .horario tr.hoy + tr td { border-top-color: transparent; }
+  .visita .foto { grid-column: 7 / 13; min-height: 640px; border-radius: var(--grano); }
+
+  /* Pie */
+  .pie { padding-top: clamp(4rem, 8vw, 7rem); overflow: hidden; }
+  .pie-cols { row-gap: 2.5rem; padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .pie-cols > div { grid-column: span 3; font-size: .9375rem; }
+  .pie-cols h3 { font: 500 .8125rem/1.4 var(--sans); color: rgb(245 243 234 / .6); margin-bottom: 1rem; }
+  .pie-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .pie-marca { font: 340 clamp(4rem, 21vw, 26rem)/.8 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144; letter-spacing: -.045em; white-space: nowrap; width: max-content; max-width: none; margin-left: -.05em; padding-bottom: .12em; }
+  .aviso-demo { position: fixed; right: .75rem; bottom: .75rem; z-index: 40; font: 500 .6875rem/1 'Instrument Sans', sans-serif; letter-spacing: .08em; text-transform: uppercase; background: rgb(48 34 29 / .85); color: var(--crema); padding: .45rem .75rem; border-radius: 999px; backdrop-filter: blur(6px); pointer-events: none; }
+  .pie-legal { display: flex; justify-content: space-between; gap: 1rem; font-size: .8125rem; color: rgb(245 243 234 / .6); padding-block: 1.25rem; border-top: 1px solid rgb(245 243 234 / .15); }
+
+  /* ---------- Animaciones ---------- */
+  .anim [data-r] { opacity: 0; transform: translateY(16px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+  .anim [data-r].in { opacity: 1; transform: none; }
+  /* La máscara va en la imagen, no en el contenedor: IntersectionObserver ignora elementos con clip-path cerrado */
+  .anim [data-foto] img { clip-path: inset(100% 0 0 0); transform: scale(1.12); transition: clip-path 1.1s var(--ease), transform 1.4s var(--ease); transition-delay: var(--d, 0s); }
+  .anim [data-foto].in img { clip-path: inset(0 0 0 0); transform: none; }
+  .anim [data-split] .p { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+  .anim [data-split] .p > span { display: inline-block; transform: translateY(105%); transition: transform 1s var(--ease); transition-delay: calc(var(--d, 0s) + var(--i) * 35ms); }
+  .anim [data-split].in .p > span { transform: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .anim [data-foto].in:hover img { transform: scale(1.04); transition-duration: .8s; transition-delay: 0s; }
+  }
+  .hero-foto:hover img, .anim .hero-foto.in:hover img { transform: none; }
+  .anim .hero-destacados[data-r] { transform: none; }
+  .anim .hero-destacados li { opacity: 0; transform: translateY(10px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .anim .hero-destacados.in li { opacity: 1; transform: none; }
+  .anim .hero-destacados.in li:nth-child(1) { transition-delay: .5s; }
+  .anim .hero-destacados.in li:nth-child(2) { transition-delay: .56s; }
+  .anim .hero-destacados.in li:nth-child(3) { transition-delay: .6s; }
+
+  /* ---------- Tableta ---------- */
+  @media (max-width: 1080px) {
+    .menu { gap: 1.5rem; font-size: 1rem; }
+    .menu [data-ir="top"] { display: none; }
+    .visita-acciones { display: grid; grid-template-columns: 1fr 1fr; max-width: 26rem; }
+    .visita-acciones .btn-main { grid-column: 1 / -1; }
+    .cabeza h2 { grid-column: 1 / 8; }
+    .cabeza p { grid-column: 8 / 13; }
+  }
+  @media (max-width: 1000px) {
+    .cabecera .wrap { gap: 1.25rem; }
+    .logo { font-size: 1.6rem; }
+    .menu { gap: .9rem; font-size: .9375rem; }
+    .cab-acciones { gap: .4rem; }
+    .cabecera .btn-sm { padding: .65rem .95rem; font-size: .9375rem; }
+  }
+
+  /* ---------- Móvil ---------- */
+  @media (max-width: 820px) {
+    :root { --g: 16px; }
+    .cabecera .wrap { height: 64px; }
+    .logo { font-size: 1.5rem; }
+    .menu, .cab-acciones { display: none; }
+    .panel-acciones { display: grid; gap: .6rem; }
+    .panel-acciones .btn-borde { border-color: var(--linea); }
+    .cabecera .wrap { display: flex; justify-content: space-between; }
+    .menu-btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: none; border: 1px solid currentColor; border-radius: 999px;
+      padding: .55rem 1rem; font: 500 .9375rem/1 var(--sans); color: inherit;
+    }
+    .menu-btn i { display: block; width: 14px; height: 1.5px; background: currentColor; box-shadow: 0 -4px 0 currentColor, 0 4px 0 currentColor; transition: box-shadow .2s var(--ease), transform .2s var(--ease); }
+    .menu-btn[aria-expanded="true"] i { box-shadow: none; transform: rotate(45deg); }
+    .menu-btn[aria-expanded="true"] i::after { content: ""; display: block; width: 14px; height: 1.5px; background: currentColor; transform: rotate(-90deg); }
+    .panel {
+      color: var(--espresso);
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: fixed; inset: 64px 0 0; z-index: 49;
+      background: var(--crema); padding: 2rem var(--m) 2.5rem;
+      opacity: 0; visibility: hidden; transform: translateY(-8px);
+      transition: opacity .18s var(--ease), transform .18s var(--ease), visibility 0s .18s;
+    }
+    .panel.abierto { opacity: 1; visibility: visible; transform: none; transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s; }
+    .panel nav > * { transition: opacity .3s var(--ease), transform .3s var(--ease); }
+    .anim .panel:not(.abierto) nav > * { opacity: 0; transform: translateY(6px); }
+    .anim .panel.abierto nav > :nth-child(2) { transition-delay: 30ms; }
+    .anim .panel.abierto nav > :nth-child(3) { transition-delay: 60ms; }
+    .anim .panel.abierto nav > :nth-child(4) { transition-delay: 85ms; }
+    .anim .panel.abierto nav > :nth-child(5) { transition-delay: 105ms; }
+    .anim .panel.abierto nav > :nth-child(n+6) { transition-delay: 120ms; }
+    .panel nav { display: grid; gap: .25rem; }
+    .panel nav a { font: 400 2.5rem/1.2 var(--serif); padding-block: .2rem; }
+    .panel .btn { align-self: stretch; }
+
+    .cabecera { padding-inline: 8px; }
+    .cabecera::before { inset: 4px 8px; border-radius: 16px; }
+    .hero { padding: 8px; }
+    .hero-marco { min-height: calc(100svh - 16px); border-radius: 20px; }
+    .hero-foto { left: 0; width: auto; bottom: auto; height: 60%;
+      -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 96%); mask-image: linear-gradient(180deg, #000 40%, transparent 96%); }
+    .hero-marco::before { background: linear-gradient(180deg, rgb(48 34 29 / .45) 0%, rgb(48 34 29 / 0) 18%); }
+    .hero-cont { padding-top: 44svh; padding-bottom: 1.5rem; }
+    .hero-texto { margin-block: 0; padding-block: 0 2rem; }
+    .hero-destacados { grid-template-columns: 1fr; gap: .6rem; }
+    .hero-etiqueta::before { display: none; }
+    .hero-etiqueta { color: var(--crema); font-size: .6875rem; letter-spacing: .14em; text-shadow: 0 1px 12px rgb(48 34 29 / .6); }
+    .hero h1 { margin-top: 1rem; font-size: clamp(4rem, 21vw, 5.75rem); }
+    .hero-desc { margin-top: 1.1rem; font-size: 1.1875rem; }
+    .hero-acciones { display: grid; grid-template-columns: 1fr; gap: .6rem; margin-top: 1.75rem; }
+    .hero-acciones .btn { padding: 1rem; }
+    .ventana { padding: 1.75rem 1.5rem 1.5rem; }
+
+    .cabeza { margin-bottom: 2.5rem; row-gap: 1.25rem; }
+    .cabeza > div, .cabeza p { grid-column: 1 / -1; }
+    .esencia-cab > div, .esencia-cab .frase { grid-column: 1 / -1; }
+    .esencia-cab .frase { margin-top: 1.25rem; }
+    .esencia-a { grid-column: 1 / -1; margin-right: 1.5rem; }
+    .sello { right: -1.5rem; top: auto; bottom: 3.5rem; width: 6.25rem; box-shadow: 0 0 0 6px var(--blanco); }
+    .esencia-lado { grid-column: 1 / -1; padding-top: 1rem; }
+    .esencia-b { width: 72%; }
+
+    .sel {
+      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+      margin-inline: calc(var(--m) * -1); padding-inline: var(--m); scroll-padding-inline: var(--m);
+      scrollbar-width: none; padding-bottom: .5rem;
+    }
+    .sel::-webkit-scrollbar { display: none; }
+    .pieza { flex: 0 0 78vw; scroll-snap-align: start; }
+    .pieza .foto { aspect-ratio: 4 / 5; }
+    .deslizar { display: block; margin-top: 1.25rem; font-size: .875rem; color: rgb(245 243 234 / .6); }
+
+    .carta-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--m) * -1); padding-inline: var(--m); scrollbar-width: none; }
+    .carta-tabs::-webkit-scrollbar { display: none; }
+    .carta-tabs [role="tab"] { flex: none; }
+    .carta-panel { grid-template-columns: 1fr; }
+    .visita-texto, .visita .foto { grid-column: 1 / -1; }
+    .visita .foto { min-height: 0; aspect-ratio: 4 / 5; margin-top: 3rem; border-radius: 120px 8px 8px 8px; order: 2; }
+    .visita-texto { order: 1; }
+    .visita .grid { display: flex; flex-direction: column; }
+
+    .pie-cols > div { grid-column: span 6; }
+    .pie-legal { flex-direction: column; }
+  }
+  @media (min-width: 821px) { .deslizar { display: none; } }
+
+  /* Solo hero (captación) */
+  /* La portada lleva la misma cabecera: los enlaces abren ventanas o salen fuera (Maps, Instagram) */
+</style>
+</head>
+<body class="">
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera" id="cabecera">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="Ambrola, inicio">Ambrola</a>
+      <nav class="menu" aria-label="Principal">
+        <a class="enlace activo" href="#top" aria-current="true" data-ir="top">Inicio</a>
+        <a class="enlace" href="#nosotros" data-ir="nosotros">Nosotros</a>
+        <a class="enlace" href="#favoritos" data-ir="favoritos">Favoritos</a>
+        <a class="enlace" href="#carta" data-ir="carta">Carta</a>
+        
+        <a class="enlace" href="#visitanos" data-ir="visitanos">Visítanos</a>
+      </nav>
+      <div class="cab-acciones">
+        <a class="btn btn-borde btn-sm" href="#horario">Horario</a>
+        <button class="btn btn-borde btn-sm" type="button" data-abrir="v-contacto">Reservar mesa</button>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="panel">Menú <i aria-hidden="true"></i></button>
+    </div>
+  </header>
+  <div class="panel" id="panel">
+    <nav aria-label="Principal en móvil">
+      <a class="activo" href="#top" aria-current="true" data-ir="top">Inicio</a>
+      <a href="#nosotros" data-ir="nosotros">Nosotros</a>
+      <a href="#favoritos" data-ir="favoritos">Favoritos</a>
+      <a href="#carta" data-ir="carta">Carta</a>
+      
+      <a href="#visitanos" data-ir="visitanos">Visítanos</a>
+    </nav>
+    <div class="panel-acciones">
+      <a class="btn btn-borde" href="#horario">Horario</a>
+      <button class="btn btn-main" type="button" data-abrir="v-contacto">Reservar mesa</button>
+    </div>  </div>
+
+  <main id="contenido">
+    <section class="hero" id="top" aria-label="Presentación">
+      <div class="hero-marco">
+        <div class="foto hero-foto" data-foto><img src="bodegon.webp" alt="Café con leche con latte art y un cruasán sobre una mesa de travertino, con sombras de hojas y luz de mañana" fetchpriority="high"></div>
+        <div class="wrap hero-cont">
+          <div class="hero-texto">
+            <p class="hero-etiqueta" data-r>Brunch, café y horno propio · Madrid</p>
+            <h1 data-split>Ambrola</h1>
+            <p class="hero-desc" data-r style="--d:.25s">Brunch todo el día, café de especialidad y dulces recién horneados. Para desayunar sin prisa o quedarse un rato más.</p>
+            <div class="hero-acciones" data-r style="--d:.35s">
+              <a class="btn btn-crema" href="#carta">Ver la carta<span class="flecha" aria-hidden="true">→</span></a>
+              <button class="btn btn-vidrio" type="button" data-abrir="v-contacto">Reservar mesa</button>
+            </div>
+          </div>
+          <ul class="hero-destacados" data-r style="--d:.5s">
+            <li><b>01</b>Brunch todo el día</li>
+            <li><b>02</b>Café de especialidad y matcha</li>
+            <li><b>03</b>Bollería de horno propio</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <dialog class="ventana" id="v-horario" aria-labelledby="t-v-horario">
+      <div class="ventana-cab">
+        <div><h2 id="t-v-horario">Horario</h2><p class="ventana-estado" data-estado></p></div>
+        <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">&times;</button>
+      </div>
+      <table class="horario"><caption class="oculto">Horario semanal</caption><tbody data-horario></tbody></table>
+    </dialog>
+
+    <dialog class="ventana" id="v-contacto" aria-labelledby="t-v-contacto">
+      <div class="ventana-cab">
+        <div><h2 id="t-v-contacto">Reservar mesa</h2><p class="ventana-estado">Calle de los Tostadores, 12, Madrid</p></div>
+        <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="contacto-lista">
+        <a class="btn btn-main" href="#" data-demo aria-disabled="true" title="Enlace desactivado en la demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>Llamar<span>600 000 000</span></a>
+        <a class="btn btn-borde" href="#" data-demo aria-disabled="true" title="Enlace desactivado en la demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.7z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.7-2.7l.8-1-1-2z"/></svg>WhatsApp</a>
+        <a class="btn btn-borde" href="#" data-demo aria-disabled="true" title="Enlace desactivado en la demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a>
+      </div>
+    </dialog>
+
+<!-- secciones -->
+
+
+    <section class="seccion blanco esencia" id="nosotros" aria-labelledby="t-nosotros">
+      <div class="wrap">
+        <div class="grid esencia-cab">
+          <div>
+            <p class="ojo" data-r>Nosotros</p>
+            <h2 id="t-nosotros" data-split>Mañanas sin prisa, brunch a cualquier hora</h2>
+          </div>
+          <p class="frase" data-r style="--d:.15s">En Ambrola el brunch no entiende de horarios y el café se prepara con calma. Ven a desayunar tarde, a merendar pronto o a lo que te pida el cuerpo.</p>
+        </div>
+        <div class="grid esencia-cuerpo">
+          <figure class="esencia-a">
+            <div class="foto" data-foto><img src="https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?w=1200&q=80&auto=format&fit=crop" alt="Tostada de masa madre con aguacate y huevo sobre un plato blanco" loading="lazy"></div>
+            <div class="sello" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><defs><path id="circulo" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#circulo" textLength="292" lengthAdjust="spacing">Brunch · Café de especialidad · Horno propio ·</textPath></text></svg>
+              <b>&#10043;</b>
+            </div>
+            <figcaption data-r>Tostada de masa madre, aguacate y huevo a baja temperatura</figcaption>
+          </figure>
+          <div class="esencia-lado">
+            <figure class="esencia-b">
+              <div class="foto" data-foto style="--d:.1s"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80&auto=format&fit=crop" alt="Tres cafés con latte art brindando sobre una mesa de madera" loading="lazy"></div>
+              <figcaption data-r>Espresso, filtro y matcha para empezar</figcaption>
+            </figure>
+            <ol class="rituales">
+              <li data-r><h3>Brunch todo el día</h3><p>Huevos, tostadas de masa madre, tortitas y bowls hasta la hora de cierre.</p></li>
+              <li data-r style="--d:.08s"><h3>Café de especialidad</h3><p>Granos de origen tostados en pequeños lotes, en espresso o en filtro. También matcha ceremonial.</p></li>
+              <li data-r style="--d:.16s"><h3>Horno propio</h3><p>Cruasanes, cookies y tartas que salen del horno cada mañana.</p></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion oscuro seleccion" id="favoritos" aria-labelledby="t-favoritos">
+      <div class="wrap">
+        <div class="grid cabeza">
+          <div><p class="ojo" data-r>Lo más pedido</p>
+          <h2 id="t-favoritos" data-split>Los favoritos de la casa</h2></div>
+          <p data-r>Lo que más se pide. La carta completa, justo debajo.</p>
+        </div>
+        <div class="sel">
+          <article class="pieza pieza-a">
+            <div class="foto" data-foto><img src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=1300&q=80&auto=format&fit=crop" alt="Huevos benedict con salsa holandesa sobre muffin inglés" loading="lazy"></div>
+            <div class="pieza-tit"><h3 data-r>Huevos benedict</h3><span class="pieza-precio" data-r>12,50 €</span></div>
+            <p data-r>Muffin inglés, bacon o salmón, huevos pochados y holandesa.</p>
+          </article>
+          <article class="pieza pieza-b">
+            <div class="foto" data-foto><img src="https://images.unsplash.com/photo-1506084868230-bb9d95c24759?w=1000&q=80&auto=format&fit=crop" alt="Tortitas con arándanos y sirope sobre un plato" loading="lazy"></div>
+            <div class="pieza-tit"><h3 data-r>Tortitas americanas</h3><span class="pieza-precio" data-r>9,50 €</span></div>
+            <p data-r>Fruta de temporada, yogur griego y sirope de arce.</p>
+          </article>
+          <article class="pieza pieza-c">
+            <div class="foto" data-foto><img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=1000&q=80&auto=format&fit=crop" alt="Matcha latte con dibujo de hoja en una taza blanca" loading="lazy"></div>
+            <div class="pieza-tit"><h3 data-r>Matcha latte</h3><span class="pieza-precio" data-r>4,20 €</span></div>
+            <p data-r>Matcha ceremonial, frío o caliente, con la leche que prefieras.</p>
+          </article>
+        </div>
+        <span class="deslizar" aria-hidden="true">Desliza para ver más</span>
+      </div>
+    </section>
+
+    <section class="seccion carta" id="carta" aria-labelledby="t-carta">
+      <div class="wrap">
+        <div class="grid cabeza">
+          <div><p class="ojo" data-r>Carta</p>
+          <h2 id="t-carta" data-split>Nuestra carta</h2></div>
+          <p class="tinta-2" data-r>Brunch hasta la hora de cierre. Leche vegetal sin coste extra.</p>
+        </div>
+        <div data-r>
+          <div class="carta-tabs" role="tablist" aria-label="Secciones de la carta">
+            <button class="btn btn-sm" type="button" role="tab" id="pest-0" aria-controls="cat-0" aria-selected="true">Brunch</button>
+            <button class="btn btn-sm" type="button" role="tab" id="pest-1" aria-controls="cat-1" aria-selected="false" tabindex="-1">Salado</button>
+            <button class="btn btn-sm" type="button" role="tab" id="pest-2" aria-controls="cat-2" aria-selected="false" tabindex="-1">Dulce</button>
+            <button class="btn btn-sm" type="button" role="tab" id="pest-3" aria-controls="cat-3" aria-selected="false" tabindex="-1">Café y matcha</button>
+            <button class="btn btn-sm" type="button" role="tab" id="pest-4" aria-controls="cat-4" aria-selected="false" tabindex="-1">Zumos y más</button>
+          </div>
+          <div class="carta-panel" role="tabpanel" id="cat-0" aria-labelledby="pest-0">
+            <article class="plato"><h3>Huevos benedict</h3><span class="precio">12,50 €</span><p>Muffin inglés, bacon o salmón, huevos pochados y salsa holandesa.</p></article>
+            <article class="plato"><h3>Tostada de aguacate <span class="tag">Veggie</span></h3><span class="precio">10,90 €</span><p>Pan de masa madre, aguacate, huevo poché, semillas y brotes.</p></article>
+            <article class="plato"><h3>Tortitas americanas <span class="tag">Veggie</span></h3><span class="precio">9,50 €</span><p>Fruta de temporada, yogur griego y sirope de arce.</p></article>
+            <article class="plato"><h3>Shakshuka <span class="tag">Veggie</span></h3><span class="precio">11,90 €</span><p>Huevos en salsa de tomate especiada, feta y pan tostado.</p></article>
+            <article class="plato"><h3>Bowl de açaí <span class="tag">Vegano</span></h3><span class="precio">9,90 €</span><p>Granola casera, plátano, frutos rojos y coco.</p></article>
+            <article class="plato"><h3>Brunch para compartir</h3><span class="precio">32 €</span><p>Para dos: huevos, tostadas, fruta, bollería, dos zumos y dos cafés.</p></article>
+          </div>
+          <div class="carta-panel" role="tabpanel" id="cat-1" aria-labelledby="pest-1" hidden>
+            <article class="plato"><h3>Croissant de jamón y queso</h3><span class="precio">6,50 €</span><p>Croissant de mantequilla, jamón cocido y emmental gratinado.</p></article>
+            <article class="plato"><h3>Bagel de salmón</h3><span class="precio">10,50 €</span><p>Crema de queso, eneldo, alcaparras y cebolla encurtida.</p></article>
+            <article class="plato"><h3>Focaccia de pollo</h3><span class="precio">9,90 €</span><p>Pollo asado, pesto, tomate seco y rúcula.</p></article>
+            <article class="plato"><h3>Ensalada de temporada <span class="tag">Veggie</span></h3><span class="precio">10,50 €</span><p>Hojas verdes, quinoa, aguacate, granada y vinagreta de miel.</p></article>
+          </div>
+          <div class="carta-panel" role="tabpanel" id="cat-2" aria-labelledby="pest-2" hidden>
+            <article class="plato"><h3>Croissant de mantequilla</h3><span class="precio">2,80 €</span></article>
+            <article class="plato"><h3>Banana bread</h3><span class="precio">3,50 €</span><p>Con nueces y mantequilla salada.</p></article>
+            <article class="plato"><h3>Tarta de queso</h3><span class="precio">5,20 €</span><p>Al horno, cremosa por dentro.</p></article>
+            <article class="plato"><h3>Cookie de chocolate</h3><span class="precio">3,20 €</span></article>
+          </div>
+          <div class="carta-panel" role="tabpanel" id="cat-3" aria-labelledby="pest-3" hidden>
+            <article class="plato"><h3>Espresso</h3><span class="precio">1,80 €</span></article>
+            <article class="plato"><h3>Flat white</h3><span class="precio">3,20 €</span></article>
+            <article class="plato"><h3>Cappuccino</h3><span class="precio">3,30 €</span></article>
+            <article class="plato"><h3>Café de filtro</h3><span class="precio">3,50 €</span><p>El origen de la semana, en V60.</p></article>
+            <article class="plato"><h3>Matcha latte</h3><span class="precio">4,20 €</span><p>Matcha ceremonial, frío o caliente.</p></article>
+            <article class="plato"><h3>Chai latte</h3><span class="precio">3,90 €</span></article>
+          </div>
+          <div class="carta-panel" role="tabpanel" id="cat-4" aria-labelledby="pest-4" hidden>
+            <article class="plato"><h3>Zumo de naranja natural</h3><span class="precio">3,90 €</span></article>
+            <article class="plato"><h3>Limonada de la casa</h3><span class="precio">3,50 €</span><p>Con menta y jengibre.</p></article>
+            <article class="plato"><h3>Kombucha</h3><span class="precio">4,00 €</span></article>
+          </div>
+          <p class="carta-nota">Precios con IVA incluido. Si tienes alguna alergia o intolerancia, pregúntanos.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="seccion blanco visita" id="visitanos" aria-labelledby="t-visita">
+      <div class="wrap grid">
+        <div class="visita-texto">
+          <p class="ojo" data-r>Dónde estamos</p>
+          <h2 id="t-visita" data-split>Visítanos</h2>
+          <p class="direccion" data-r>Calle de los Tostadores, 12, Madrid</p>
+          <div class="visita-acciones" data-r style="--d:.1s">
+            <a class="btn btn-main" href="#" data-demo aria-disabled="true" title="Enlace desactivado en la demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a>
+            <button class="btn btn-borde" type="button" data-abrir="v-contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>Reservar</button>
+            <a class="btn btn-borde" href="#" data-demo aria-disabled="true" title="Enlace desactivado en la demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Instagram</a>
+          </div>
+          <div class="horario-bloque" data-r style="--d:.15s">
+            <span class="ancla" id="horario"></span>
+            <p class="ojo">Horario</p>
+            <p class="visita-estado"><i aria-hidden="true"></i><span data-estado></span></p>
+            <table class="horario"><caption class="oculto">Horario semanal</caption><tbody data-horario></tbody></table>
+          </div>
+        </div>
+        <div class="foto" data-foto><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1300&q=80&auto=format&fit=crop" alt="Sala de la cafetería con mesas y grandes ventanales" loading="lazy"></div>
+      </div>
+    </section>
+<!-- /secciones -->
+  </main>
+<!-- pie -->
+
+  <footer class="oscuro pie">
+    <div class="wrap">
+      <div class="grid pie-cols">
+        <div>
+          <h3>Navegación</h3>
+          <ul>
+            <li><a class="enlace" href="#nosotros">Nosotros</a></li>
+            <li><a class="enlace" href="#favoritos">Favoritos</a></li>
+            <li><a class="enlace" href="#carta">Carta</a></li>
+            <li><a class="enlace" href="#visitanos">Visítanos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Dirección</h3>
+          <a class="enlace subrayado" href="#" data-demo aria-disabled="true" title="Enlace desactivado en la demo" title="Abrir en Google Maps">Calle de los Tostadores, 12, Madrid</a>
+        </div>
+        <div>
+          <h3>Horario</h3>
+          <ul id="horario-resumen"></ul>
+        </div>
+        <div>
+          <h3>Síguenos</h3>
+          <a class="enlace subrayado" href="#" data-demo aria-disabled="true" title="Enlace desactivado en la demo" title="Abrir Instagram">@ambrola.demo</a>
+        </div>
+      </div>
+      <p class="pie-marca" aria-hidden="true">Ambrola</p>
+      <div class="pie-legal">
+        <span>© 2026 Ambrola</span>
+        <span>Web de demostración: negocio, carta y datos ficticios.</span>
+
+        <a class="enlace" href="#top">Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+<!-- /pie -->
+<p class="aviso-demo">Web demo · datos ficticios</p>
+
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script>
+  // El nombre del pie ocupa todo el ancho, sea cual sea su longitud
+  (() => {
+    const m = document.querySelector('.pie-marca'); if (!m) return;
+    const ajustar = () => {
+      m.style.fontSize = '100px';
+      const cs = getComputedStyle(m.parentElement);
+      const ancho = m.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      m.style.fontSize = Math.min(460, Math.floor(100 * ancho / m.scrollWidth * .97)) + 'px';
+    };
+    document.fonts.ready.then(ajustar);
+    let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(ajustar, 120); });
+  })();
+  // Horario: [lunes..domingo], cada día "8:00-20:00", "8:00-14:00,17:00-21:00" o "" (cerrado)
+  const HORARIO = ["9:00-18:00","9:00-18:00","9:00-18:00","9:00-18:00","9:00-19:00","9:30-19:00","9:30-17:00"];
+  const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+  const animar = document.documentElement.classList.contains('anim');
+
+  // Estado «abierto ahora» y tabla de horario (hora de Madrid)
+  (function horario() {
+    if (!Array.isArray(HORARIO) || HORARIO.length !== 7) return;
+    const ahora = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
+    const hoy = (ahora.getDay() + 6) % 7;
+    const min = ahora.getHours() * 60 + ahora.getMinutes();
+    const aMin = h => { const [a, b] = h.split(':').map(Number); return a * 60 + (b || 0); };
+    const tramos = d => (HORARIO[d] || '').split(',').filter(Boolean).map(t => t.trim().split('-'));
+    const texto = d => tramos(d).map(([a, b]) => a + ' a ' + b).join(' y ') || 'Cerrado';
+
+    let estado = '';
+    for (const [ini, fin] of tramos(hoy)) {
+      if (min >= aMin(ini) && min < aMin(fin)) { estado = 'Abierto hasta las ' + fin; break; }
+      if (min < aMin(ini)) { estado = 'Abre hoy a las ' + ini; break; }
+    }
+    if (!estado) {
+      for (let i = 1; i <= 7; i++) {
+        const d = (hoy + i) % 7, t = tramos(d);
+        if (t.length) { estado = 'Abre ' + (i === 1 ? 'mañana' : 'el ' + DIAS[d].toLowerCase()) + ' a las ' + t[0][0]; break; }
+      }
+    }
+    document.querySelectorAll('[data-estado]').forEach(el => { el.textContent = estado; });
+
+    document.querySelectorAll('[data-horario]').forEach(tabla => { tabla.innerHTML = DIAS.map((d, i) =>
+      `<tr${i === hoy ? ' class="hoy"' : ''}><th scope="row">${d}${i === hoy ? ' (hoy)' : ''}</th><td>${texto(i)}</td></tr>`).join(''); });
+
+    const abierto = estado.startsWith('Abierto');
+    document.querySelectorAll('.visita-estado').forEach(el => el.classList.toggle('abierto', abierto));
+
+    // Resumen para el pie: agrupa días seguidos con el mismo horario
+    const resumen = document.getElementById('horario-resumen');
+    if (resumen) {
+      const grupos = [];
+      HORARIO.forEach((h, i) => {
+        const g = grupos[grupos.length - 1];
+        if (g && g.h === h) g.fin = i; else grupos.push({ h, ini: i, fin: i });
+      });
+      resumen.innerHTML = grupos.map(g =>
+        `<li>${DIAS[g.ini]}${g.fin > g.ini ? ' a ' + DIAS[g.fin].toLowerCase() : ''}: ${texto(g.ini).toLowerCase()}</li>`).join('');
+    }
+  })();
+
+  // Titulares por palabras
+  document.querySelectorAll('[data-split]').forEach(el => {
+    const palabras = el.textContent.trim().split(/\s+/);
+    el.setAttribute('aria-label', el.textContent.trim());
+    el.innerHTML = palabras.map((p, i) => `<span class="p" aria-hidden="true"><span style="--i:${i}">${p}</span></span>`).join(' ');
+  });
+
+  // Apariciones al entrar en pantalla (una sola vez)
+  const io = new IntersectionObserver(entradas => {
+    entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+  const animables = document.querySelectorAll('[data-r], [data-foto], [data-split]');
+  animables.forEach(el => animar ? io.observe(el) : el.classList.add('in'));
+  // Red de seguridad: si algo no llega a animarse, que nunca se quede oculto
+  if (animar) addEventListener('load', () => setTimeout(() => {
+    animables.forEach(el => { if (!el.classList.contains('in') && el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); });
+  }, 1200));
+
+  // Cabecera con fondo al bajar
+  const cabecera = document.getElementById('cabecera');
+  const fondo = () => cabecera.classList.toggle('con-fondo', scrollY > 8);
+  addEventListener('scroll', fondo, { passive: true }); fondo();
+
+  // Menú móvil
+  const btn = document.querySelector('.menu-btn'), panel = document.getElementById('panel');
+  const cerrar = () => { btn.setAttribute('aria-expanded', 'false'); panel.classList.remove('abierto'); document.body.classList.remove('menu-abierto'); window.lenis && lenis.start(); };
+  btn && btn.addEventListener('click', () => {
+    const abrir = btn.getAttribute('aria-expanded') !== 'true';
+    if (!abrir) return cerrar();
+    btn.setAttribute('aria-expanded', 'true'); panel.classList.add('abierto'); document.body.classList.add('menu-abierto');
+    window.lenis && lenis.stop();
+  });
+  panel && panel.querySelectorAll('a, button').forEach(a => a.addEventListener('click', cerrar));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('abierto')) { cerrar(); btn.focus(); } });
+
+  // Demo: Instagram, WhatsApp y teléfono no llevan a ningún sitio
+  document.querySelectorAll('a[data-demo]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+  // Pestañas de la carta
+  const pestanas = [...document.querySelectorAll('.carta-tabs [role="tab"]')];
+  const elegir = t => pestanas.forEach(p => {
+    const sel = p === t; p.setAttribute('aria-selected', sel); p.tabIndex = sel ? 0 : -1;
+    document.getElementById(p.getAttribute('aria-controls')).hidden = !sel;
+    if (sel) p.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+  pestanas.forEach((p, i) => {
+    p.addEventListener('click', () => elegir(p));
+    p.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = pestanas[(i + d + pestanas.length) % pestanas.length]; elegir(n); n.focus(); }
+    });
+  });
+
+  // Ventanas de horario y contacto
+  document.querySelectorAll('[data-abrir]').forEach(b => b.addEventListener('click', () => {
+    const v = document.getElementById(b.dataset.abrir);
+    if (!v) return;
+    v.showModal(); window.lenis && lenis.stop();
+  }));
+  document.querySelectorAll('dialog.ventana').forEach(v => {
+    v.addEventListener('close', () => window.lenis && lenis.start());
+    v.addEventListener('click', e => {
+      const r = v.getBoundingClientRect();
+      const fuera = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      if (fuera || e.target.closest('[data-cerrar]')) v.close();
+    });
+  });
+
+  // El menú marca la sección en pantalla
+  (() => {
+    const enlaces = [...document.querySelectorAll('[data-ir]')];
+    const ids = [...new Set(enlaces.map(a => a.dataset.ir))];
+    const secciones = ids.map(id => document.getElementById(id)).filter(Boolean);
+    if (secciones.length < 2 || !('IntersectionObserver' in window)) return;
+    const marcar = id => enlaces.forEach(a => {
+      const si = a.dataset.ir === id;
+      a.classList.toggle('activo', si);
+      si ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    });
+    const visibles = new Map();
+    const io = new IntersectionObserver(entradas => {
+      entradas.forEach(e => visibles.set(e.target.id, e.isIntersecting));
+      // la última sección (en orden) que cruza la franja central
+      const activa = secciones.filter(s => visibles.get(s.id)).pop();
+      if (activa) marcar(activa.id);
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secciones.forEach(s => io.observe(s));
+  })();
+
+  // Scroll fluido y parallax suave (solo sin reduced-motion)
+  addEventListener('DOMContentLoaded', () => {
+    if (!animar || typeof Lenis === 'undefined') return;
+    window.lenis = new Lenis({ duration: 1.1, anchors: true });
+    const capas = [...document.querySelectorAll('[data-parallax]')];
+    const parallax = () => {
+      if (innerWidth < 821) { capas.forEach(c => c.style.translate = ''); return; }
+      capas.forEach(c => {
+        const r = c.getBoundingClientRect();
+        const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+        c.style.translate = `0 ${(p * +c.dataset.parallax).toFixed(1)}px`;
+      });
+    };
+    lenis.on('scroll', parallax);
+    const bucle = t => { lenis.raf(t); requestAnimationFrame(bucle); };
+    requestAnimationFrame(bucle);
+    parallax();
+  });
+</script>
+</body>
+</html>
