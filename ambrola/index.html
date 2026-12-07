@@ -32,8 +32,9 @@
   }
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; }
-  html.lenis, html.lenis body { height: auto; }
-  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  /* Con el menú o una ventana abiertos, la página de detrás no se mueve */
+  html:has(body.menu-abierto), html:has(dialog[open]) { overflow: hidden; }
   body {
     background: var(--crema);
     color: var(--espresso);
@@ -95,10 +96,10 @@
     transition: background-color .3s, box-shadow .3s, color .3s;
   }
   /* Al bajar, la barra flota con el mismo margen y radio que el marco del hero: nunca asoma una franja crema */
-  .cabecera::before { content: ""; position: absolute; z-index: -1; inset: 6px 12px; border-radius: 22px; background: rgb(48 34 29 / .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 12px 30px -16px rgb(28 19 16 / .55); opacity: 0; transform: translateY(-8px); transition: opacity .3s var(--ease), transform .4s var(--ease); pointer-events: none; }
+  .cabecera::before { content: ""; position: absolute; z-index: -1; inset: 6px 12px; border-radius: 22px; background: rgb(48 34 29 / .97); box-shadow: 0 12px 30px -16px rgb(28 19 16 / .55); opacity: 0; transform: translateY(-8px); transition: opacity .3s var(--ease), transform .4s var(--ease); pointer-events: none; }
   .cabecera.con-fondo::before { opacity: 1; transform: none; }
   body.menu-abierto .cabecera::before { opacity: 0; }
-  body.menu-abierto .cabecera { color: var(--espresso); background: rgb(245 243 234 / .97); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--linea); }
+  body.menu-abierto .cabecera { color: var(--espresso); background: rgb(245 243 234 / .99); box-shadow: 0 1px 0 var(--linea); }
   .cabecera .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; height: 92px; }
   .cabecera .btn-sm { padding: .85rem 1.6rem; font-size: 1rem; }
   .cab-acciones { display: flex; gap: .6rem; justify-self: end; }
@@ -729,7 +730,6 @@
 <!-- /pie -->
 <p class="aviso-demo">Web demo · datos ficticios</p>
 
-<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js" defer></script>
 <script>
   // El nombre del pie ocupa todo el ancho, sea cual sea su longitud
   (() => {
@@ -815,12 +815,11 @@
 
   // Menú móvil
   const btn = document.querySelector('.menu-btn'), panel = document.getElementById('panel');
-  const cerrar = () => { btn.setAttribute('aria-expanded', 'false'); panel.classList.remove('abierto'); document.body.classList.remove('menu-abierto'); window.lenis && lenis.start(); };
+  const cerrar = () => { btn.setAttribute('aria-expanded', 'false'); panel.classList.remove('abierto'); document.body.classList.remove('menu-abierto'); };
   btn && btn.addEventListener('click', () => {
     const abrir = btn.getAttribute('aria-expanded') !== 'true';
     if (!abrir) return cerrar();
     btn.setAttribute('aria-expanded', 'true'); panel.classList.add('abierto'); document.body.classList.add('menu-abierto');
-    window.lenis && lenis.stop();
   });
   panel && panel.querySelectorAll('a, button').forEach(a => a.addEventListener('click', cerrar));
   addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('abierto')) { cerrar(); btn.focus(); } });
@@ -847,10 +846,10 @@
   document.querySelectorAll('[data-abrir]').forEach(b => b.addEventListener('click', () => {
     const v = document.getElementById(b.dataset.abrir);
     if (!v) return;
-    v.showModal(); window.lenis && lenis.stop();
+    v.showModal();
   }));
   document.querySelectorAll('dialog.ventana').forEach(v => {
-    v.addEventListener('close', () => window.lenis && lenis.start());
+    
     v.addEventListener('click', e => {
       const r = v.getBoundingClientRect();
       const fuera = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
@@ -879,24 +878,6 @@
     secciones.forEach(s => io.observe(s));
   })();
 
-  // Scroll fluido y parallax suave (solo sin reduced-motion)
-  addEventListener('DOMContentLoaded', () => {
-    if (!animar || typeof Lenis === 'undefined') return;
-    window.lenis = new Lenis({ duration: 1.1, anchors: true });
-    const capas = [...document.querySelectorAll('[data-parallax]')];
-    const parallax = () => {
-      if (innerWidth < 821) { capas.forEach(c => c.style.translate = ''); return; }
-      capas.forEach(c => {
-        const r = c.getBoundingClientRect();
-        const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-        c.style.translate = `0 ${(p * +c.dataset.parallax).toFixed(1)}px`;
-      });
-    };
-    lenis.on('scroll', parallax);
-    const bucle = t => { lenis.raf(t); requestAnimationFrame(bucle); };
-    requestAnimationFrame(bucle);
-    parallax();
-  });
 </script>
 </body>
 </html>
