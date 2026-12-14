@@ -23,7 +23,6 @@
     --m: clamp(1.25rem, 4vw, 3.5rem);
     --g: 24px;
     --sec: clamp(5rem, 11vw, 10rem);
-    --grano: clamp(120px, 14vw, 220px) 8px 8px 8px;
     --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
     --sans: "Instrument Sans", system-ui, sans-serif;
   }
@@ -45,6 +44,8 @@
   h1, h2, h3, p { margin: 0; }
   h1, h2, h3 { font-family: var(--serif); font-weight: 380; font-variation-settings: "SOFT" 60, "WONK" 0; }
   .logo, .frase, .direccion, .panel nav a, .panel nav button { font-variation-settings: "SOFT" 60, "WONK" 0; }
+  ::selection { background: var(--salvia); color: var(--espresso); }
+  a[data-demo] { cursor: default; }
   :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
   .wrap { max-width: 1440px; margin: 0 auto; padding: 0 var(--m); }
   .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); }
@@ -115,7 +116,7 @@
   .panel { display: none; }
 
   /* ---------- Hero ----------
-     Estructura de las webs del estudio (Boina y Copa, SkyLux): foto a sangre dentro de un marco redondeado,
+     Foto a sangre dentro de un marco redondeado,
      nombre grande, una frase y botones de acción (carta, cómo llegar, horario, contacto, Instagram). */
   .hero { padding: 12px; }
   .hero-marco {
@@ -141,47 +142,23 @@
   }
   .hero-cont { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; padding-top: 128px; padding-bottom: clamp(1.75rem, 4vh, 2.5rem); }
   .hero-texto { max-width: 760px; margin-block: auto; padding-block: 1.5rem 2.5rem; }
-  .hero-etiqueta {
-    display: flex; align-items: center; gap: 1rem;
-    font: 600 .75rem/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: rgb(245 243 234 / .78);
-  }
-  .hero-etiqueta::before { content: ""; width: 40px; height: 1px; background: currentColor; opacity: .7; }
+  .hero-etiqueta { font: 500 1rem/1.4 var(--sans); color: rgb(245 243 234 / .8); }
   .hero h1 {
     margin-top: 1.5rem; margin-left: -.05em;
     font-size: clamp(4.75rem, 12vw, 11.25rem); font-weight: 340; line-height: .86; letter-spacing: -.045em;
     font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144;
   }
   .hero-desc {
-    margin-top: 1.75rem; max-width: 30ch;
-    font: italic 300 clamp(1.25rem, 1.6vw, 1.5rem)/1.45 var(--serif); font-variation-settings: "SOFT" 50, "WONK" 0, "opsz" 24;
-    color: rgb(245 243 234 / .88);
+    margin-top: 1.75rem; max-width: 34ch;
+    font: 400 clamp(1.125rem, 1.4vw, 1.3125rem)/1.5 var(--sans); text-wrap: pretty;
+    color: rgb(245 243 234 / .86);
   }
   .hero-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 2.5rem; }
   .hero-acciones .btn { padding: 1.05rem 1.9rem; font-size: 1rem; }
-  .flecha { display: inline-block; margin-left: .55rem; transition: transform .3s var(--ease); }
-  @media (hover: hover) and (pointer: fine) { .btn:hover .flecha { transform: translateX(4px); } }
-  .hero-destacados {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem;
-    max-width: 820px; margin: 0; padding: 1.25rem 0 0; list-style: none;
-    border-top: 1px solid rgb(245 243 234 / .2);
-  }
-  .hero-destacados li { display: flex; align-items: baseline; gap: .75rem; font-size: .9375rem; font-weight: 500; color: rgb(245 243 234 / .86); }
-  .hero-destacados b { font: italic 400 .9375rem/1 var(--serif); color: var(--salvia); }
-  /* Grano sutil: quita el aspecto plano de pantalla */
-  .hero-marco::after {
-    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
   .btn svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .btn-crema { background: var(--crema); color: var(--espresso); gap: .6rem; }
-  .btn-vidrio {
-    gap: .55rem; color: var(--crema);
-    background: rgb(245 243 234 / .1); border-color: rgb(245 243 234 / .3);
-    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  }
   @media (hover: hover) and (pointer: fine) {
     .btn-crema:hover { background: var(--salvia); }
-    .btn-vidrio:hover { background: rgb(245 243 234 / .22); border-color: rgb(245 243 234 / .5); }
   }
 
   /* ---------- Ventanas (horario y contacto) ---------- */
@@ -190,7 +167,7 @@
     padding: 2rem 2rem 1.75rem; border: 0; border-radius: 22px;
     background: var(--blanco); color: var(--espresso);
   }
-  .ventana::backdrop { background: rgb(28 19 16 / .55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .ventana::backdrop { background: rgb(28 19 16 / .55); }
   /* Entra en 300 ms y sale en 180 ms; transiciones (no keyframes) para que se pueda interrumpir */
   .ventana, .ventana::backdrop {
     opacity: 0;
@@ -210,7 +187,7 @@
   .ventana h2 { font-size: 2.25rem; line-height: 1.05; }
   .ventana-estado { margin-top: .4rem; color: var(--tinta-2); font-size: .9375rem; }
   .cerrar {
-    flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    flex: none; width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center;
     background: var(--beige); border: 0; color: var(--espresso); cursor: pointer; font-size: 1.25rem; line-height: 1;
     transition: transform .16s var(--ease);
   }
@@ -232,8 +209,6 @@
   .oscuro .tinta-2 { color: rgb(245 243 234 / .7); }
   h2 { font-size: clamp(2.4rem, 4.6vw, 4.5rem); line-height: 1.02; letter-spacing: -.028em; font-weight: 340; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144; }
   .ventana h2 { letter-spacing: -.015em; font-weight: 380; }
-  .cabeza .ojo + h2, .visita-texto .ojo + h2 { margin-top: 1.25rem; }
-  .oscuro .ojo { color: rgb(245 243 234 / .62); }
   .cabeza p { text-wrap: pretty; }
   h3 { font-size: clamp(1.5rem, 2vw, 1.9rem); line-height: 1.15; }
   .tinta-2 { color: var(--tinta-2); }
@@ -245,39 +220,29 @@
   h2, .frase { text-wrap: balance; }
   .rituales p, .esencia-cab .frase { text-wrap: pretty; }
   /* La cursiva de Fraunces trae letras «wonky» (h, n, m curvadas): se desactivan */
-  em, i, figcaption, .sello b, .rituales li::before, .hero-destacados b { font-variation-settings: "SOFT" 50, "WONK" 0; }
+  em, i { font-variation-settings: "SOFT" 50, "WONK" 0; }
   .visita-estado { display: flex; align-items: center; gap: .6rem; margin-top: 1rem; font: 400 clamp(1.25rem, 1.7vw, 1.5rem)/1.25 var(--serif); }
   .visita-estado { font-variation-settings: "SOFT" 60, "WONK" 0; }
-  .visita-estado i { flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: #B4523A; }
-  .visita-estado.abierto i { background: #5E8A4E; box-shadow: 0 0 0 0 rgb(94 138 78 / .45); }
-  .anim .visita-estado.abierto i { animation: latido 2.4s var(--ease) infinite; }
-  @keyframes latido { 70% { box-shadow: 0 0 0 .5rem rgb(94 138 78 / 0); } 100% { box-shadow: 0 0 0 0 rgb(94 138 78 / 0); } }
+  .visita-estado i { flex: none; width: .55rem; height: .55rem; border-radius: 999px; background: rgb(48 34 29 / .35); }
+  .visita-estado.abierto i { background: #5E8A4E; }
   .horario-bloque { position: relative; }
   .ancla { position: absolute; top: -7.5rem; }
-  .visita-estado { margin: 1rem 0 1.25rem; font-size: 1.25rem; color: var(--espresso); }
-  .ojo { display: flex; align-items: center; gap: 1rem; font: 600 .75rem/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-2); }
-  .ojo::before { content: ""; width: 2.5rem; height: 1px; background: currentColor; opacity: .6; }
+  .visita-estado { margin: .5rem 0 1.25rem; font-size: 1.25rem; color: var(--espresso); }
+  .horario-tit { font: 500 1rem/1.4 var(--sans); }
   .esencia-cab { align-items: end; }
   .esencia-cab > div { grid-column: 1 / 8; }
-  .esencia-cab h2 { margin-top: 1.5rem; font-size: clamp(2.6rem, 5.2vw, 5rem); line-height: 1; letter-spacing: -.03em; font-weight: 340; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144; }
-  .esencia-cab .frase { grid-column: 9 / 13; font: italic 300 clamp(1.125rem, 1.4vw, 1.3125rem)/1.5 var(--serif); font-variation-settings: "SOFT" 50, "WONK" 0, "opsz" 24; color: var(--tinta-2); }
+  .esencia-cab h2 { font-size: clamp(2.6rem, 5.2vw, 5rem); line-height: 1; letter-spacing: -.03em; font-weight: 340; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144; }
+  .esencia-cab .frase { grid-column: 9 / 13; font: 400 1.125rem/1.6 var(--sans); color: var(--tinta-2); }
   .esencia-cuerpo { margin-top: clamp(3.5rem, 7vw, 6rem); align-items: start; }
   .esencia-a { grid-column: 1 / 7; position: relative; margin: 0; }
   .esencia-a .foto { aspect-ratio: 4 / 5; }
-  .esencia-a figcaption, .esencia-b figcaption { margin-top: .9rem; font: italic 400 .9375rem/1.4 var(--serif); color: var(--tinta-2); }
-  .sello { position: absolute; z-index: 2; top: clamp(2rem, 5vw, 4rem); right: calc(clamp(3.25rem, 5vw, 4.5rem) * -1); width: clamp(6.5rem, 9vw, 8.5rem); aspect-ratio: 1; border-radius: 50%; background: var(--salvia); color: var(--espresso); display: grid; place-items: center; box-shadow: 0 0 0 8px var(--blanco); }
-  .sello svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .sello text { font: 600 9.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; fill: currentColor; }
-  .sello b { font: italic 400 clamp(1.5rem, 2.2vw, 2rem)/1 var(--serif); }
-  .anim .sello svg { animation: girar 28s linear infinite; }
-  @keyframes girar { to { transform: rotate(1turn); } }
+  .esencia-a figcaption, .esencia-b figcaption { margin-top: .9rem; font-size: .875rem; line-height: 1.45; color: var(--tinta-2); }
   .esencia-lado { grid-column: 8 / 13; display: grid; gap: clamp(2.5rem, 4vw, 3.5rem); padding-top: clamp(4rem, 9vw, 8rem); }
   .esencia-b { margin: 0; width: min(100%, 360px); justify-self: end; }
   .esencia-b .foto { aspect-ratio: 1; }
-  .rituales { list-style: none; margin: 0; padding: 0; counter-reset: r; }
-  .rituales li { display: grid; grid-template-columns: 3rem 1fr; gap: .35rem 0; padding-block: 1.35rem; border-top: 1px solid var(--linea); counter-increment: r; }
+  .rituales { list-style: none; margin: 0; padding: 0; }
+  .rituales li { display: grid; gap: .35rem; padding-block: 1.35rem; border-top: 1px solid var(--linea); }
   .rituales li:last-child { border-bottom: 1px solid var(--linea); }
-  .rituales li::before { content: "0" counter(r); grid-row: span 2; font: italic 400 1rem/1.9 var(--serif); color: var(--tinta-2); }
   .rituales h3 { font-size: clamp(1.4rem, 1.8vw, 1.75rem); line-height: 1.15; }
   .rituales p { color: var(--tinta-2); max-width: 38ch; }
 
@@ -327,7 +292,7 @@
   .horario tr.hoy { background: var(--beige); }
   .horario tr.hoy th, .horario tr.hoy td { font-weight: 500; border-top-color: transparent; }
   .horario tr.hoy + tr th, .horario tr.hoy + tr td { border-top-color: transparent; }
-  .visita .foto { grid-column: 7 / 13; min-height: 640px; border-radius: var(--grano); }
+  .visita .foto { grid-column: 7 / 13; min-height: 640px; }
 
   /* Pie */
   .pie { padding-top: clamp(4rem, 8vw, 7rem); overflow: hidden; }
@@ -335,8 +300,7 @@
   .pie-cols > div { grid-column: span 3; font-size: .9375rem; }
   .pie-cols h3 { font: 500 .8125rem/1.4 var(--sans); color: rgb(245 243 234 / .6); margin-bottom: 1rem; }
   .pie-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
-  .pie-marca { font: 340 clamp(4rem, 21vw, 26rem)/.8 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144; letter-spacing: -.045em; white-space: nowrap; width: max-content; max-width: none; margin-left: -.05em; padding-bottom: .12em; }
-  .aviso-demo { position: fixed; right: .75rem; bottom: .75rem; z-index: 40; font: 500 .6875rem/1 'Instrument Sans', sans-serif; letter-spacing: .08em; text-transform: uppercase; background: rgb(48 34 29 / .85); color: var(--crema); padding: .45rem .75rem; border-radius: 999px; backdrop-filter: blur(6px); pointer-events: none; }
+    .aviso-demo { position: fixed; right: .75rem; bottom: .75rem; z-index: 40; font: 500 .75rem/1 var(--sans); background: var(--espresso); color: var(--crema); padding: .5rem .8rem; border-radius: 999px; pointer-events: none; }
   .pie-legal { display: flex; justify-content: space-between; gap: 1rem; font-size: .8125rem; color: rgb(245 243 234 / .6); padding-block: 1.25rem; border-top: 1px solid rgb(245 243 234 / .15); }
 
   /* ---------- Animaciones ---------- */
@@ -352,18 +316,12 @@
     .anim [data-foto].in:hover img { transform: scale(1.04); transition-duration: .8s; transition-delay: 0s; }
   }
   .hero-foto:hover img, .anim .hero-foto.in:hover img { transform: none; }
-  .anim .hero-destacados[data-r] { transform: none; }
-  .anim .hero-destacados li { opacity: 0; transform: translateY(10px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-  .anim .hero-destacados.in li { opacity: 1; transform: none; }
-  .anim .hero-destacados.in li:nth-child(1) { transition-delay: .5s; }
-  .anim .hero-destacados.in li:nth-child(2) { transition-delay: .56s; }
-  .anim .hero-destacados.in li:nth-child(3) { transition-delay: .6s; }
 
   /* ---------- Tableta ---------- */
   @media (max-width: 1080px) {
     .menu { gap: 1.5rem; font-size: 1rem; }
     .menu [data-ir="top"] { display: none; }
-    .visita-acciones { display: grid; grid-template-columns: 1fr 1fr; max-width: 26rem; }
+    .visita-acciones { display: grid; grid-template-columns: 1fr; max-width: 26rem; }
     .visita-acciones .btn-main { grid-column: 1 / -1; }
     .cabeza h2 { grid-column: 1 / 8; }
     .cabeza p { grid-column: 8 / 13; }
@@ -422,9 +380,7 @@
     .hero-marco::before { background: linear-gradient(180deg, rgb(48 34 29 / .45) 0%, rgb(48 34 29 / 0) 18%); }
     .hero-cont { padding-top: 44svh; padding-bottom: 1.5rem; }
     .hero-texto { margin-block: 0; padding-block: 0 2rem; }
-    .hero-destacados { grid-template-columns: 1fr; gap: .6rem; }
-    .hero-etiqueta::before { display: none; }
-    .hero-etiqueta { color: var(--crema); font-size: .6875rem; letter-spacing: .14em; text-shadow: 0 1px 12px rgb(48 34 29 / .6); }
+    .hero-etiqueta { color: var(--crema); font-size: .9375rem; text-shadow: 0 1px 12px rgb(48 34 29 / .6); }
     .hero h1 { margin-top: 1rem; font-size: clamp(4rem, 21vw, 5.75rem); }
     .hero-desc { margin-top: 1.1rem; font-size: 1.1875rem; }
     .hero-acciones { display: grid; grid-template-columns: 1fr; gap: .6rem; margin-top: 1.75rem; }
@@ -436,7 +392,6 @@
     .esencia-cab > div, .esencia-cab .frase { grid-column: 1 / -1; }
     .esencia-cab .frase { margin-top: 1.25rem; }
     .esencia-a { grid-column: 1 / -1; margin-right: 1.5rem; }
-    .sello { right: -1.5rem; top: auto; bottom: 3.5rem; width: 6.25rem; box-shadow: 0 0 0 6px var(--blanco); }
     .esencia-lado { grid-column: 1 / -1; padding-top: 1rem; }
     .esencia-b { width: 72%; }
 
@@ -448,21 +403,19 @@
     .sel::-webkit-scrollbar { display: none; }
     .pieza { flex: 0 0 78vw; scroll-snap-align: start; }
     .pieza .foto { aspect-ratio: 4 / 5; }
-    .deslizar { display: block; margin-top: 1.25rem; font-size: .875rem; color: rgb(245 243 234 / .6); }
 
     .carta-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--m) * -1); padding-inline: var(--m); scrollbar-width: none; }
     .carta-tabs::-webkit-scrollbar { display: none; }
     .carta-tabs [role="tab"] { flex: none; }
     .carta-panel { grid-template-columns: 1fr; }
     .visita-texto, .visita .foto { grid-column: 1 / -1; }
-    .visita .foto { min-height: 0; aspect-ratio: 4 / 5; margin-top: 3rem; border-radius: 120px 8px 8px 8px; order: 2; }
+    .visita .foto { min-height: 0; aspect-ratio: 4 / 5; margin-top: 3rem; order: 2; }
     .visita-texto { order: 1; }
     .visita .grid { display: flex; flex-direction: column; }
 
     .pie-cols > div { grid-column: span 6; }
     .pie-legal { flex-direction: column; }
   }
-  @media (min-width: 821px) { .deslizar { display: none; } }
 
   /* Solo hero (captación) */
   /* La portada lleva la misma cabecera: los enlaces abren ventanas o salen fuera (Maps, Instagram) */
@@ -509,19 +462,14 @@
         <div class="foto hero-foto" data-foto><img src="bodegon.webp" alt="Café con leche con latte art y un cruasán sobre una mesa de travertino, con sombras de hojas y luz de mañana" fetchpriority="high"></div>
         <div class="wrap hero-cont">
           <div class="hero-texto">
-            <p class="hero-etiqueta" data-r>Brunch, café y horno propio · Madrid</p>
+            <p class="hero-etiqueta" data-r>Cafetería de brunch en Madrid</p>
             <h1 data-split>Ambrola</h1>
-            <p class="hero-desc" data-r style="--d:.25s">Brunch todo el día, café de especialidad y dulces recién horneados. Para desayunar sin prisa o quedarse un rato más.</p>
+            <p class="hero-desc" data-r style="--d:.25s">Brunch todo el día, café de especialidad y bollería de nuestro propio horno.</p>
             <div class="hero-acciones" data-r style="--d:.35s">
-              <a class="btn btn-crema" href="#carta">Ver la carta<span class="flecha" aria-hidden="true">→</span></a>
-              <button class="btn btn-vidrio" type="button" data-abrir="v-contacto">Reservar mesa</button>
+              <a class="btn btn-crema" href="#carta">Ver la carta</a>
+              <button class="btn btn-claro" type="button" data-abrir="v-contacto">Reservar mesa</button>
             </div>
           </div>
-          <ul class="hero-destacados" data-r style="--d:.5s">
-            <li><b>01</b>Brunch todo el día</li>
-            <li><b>02</b>Café de especialidad y matcha</li>
-            <li><b>03</b>Bollería de horno propio</li>
-          </ul>
         </div>
       </div>
     </section>
@@ -541,9 +489,9 @@
         <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">&times;</button>
       </div>
       <div class="contacto-lista">
-        <a class="btn btn-main" href="#" data-demo aria-disabled="true" title="Enlace desactivado en la demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>Llamar<span>600 000 000</span></a>
-        <a class="btn btn-borde" href="#" data-demo aria-disabled="true" title="Enlace desactivado en la demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.7z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.7-2.7l.8-1-1-2z"/></svg>WhatsApp</a>
-        <a class="btn btn-borde" href="#" data-demo aria-disabled="true" title="Enlace desactivado en la demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a>
+        <a class="btn btn-main" data-demo aria-disabled="true" title="Enlace desactivado en la demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>Llamar<span>600 000 000</span></a>
+        <a class="btn btn-borde" data-demo aria-disabled="true" title="Enlace desactivado en la demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8 18.7z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .8a5 5 0 0 1-2.7-2.7l.8-1-1-2z"/></svg>WhatsApp</a>
+        <a class="btn btn-borde" data-demo aria-disabled="true" title="Enlace desactivado en la demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a>
       </div>
     </dialog>
 
@@ -554,18 +502,13 @@
       <div class="wrap">
         <div class="grid esencia-cab">
           <div>
-            <p class="ojo" data-r>Nosotros</p>
-            <h2 id="t-nosotros" data-split>Mañanas sin prisa, brunch a cualquier hora</h2>
+            <h2 id="t-nosotros" data-split>Brunch hasta la hora de cierre</h2>
           </div>
-          <p class="frase" data-r style="--d:.15s">En Ambrola el brunch no entiende de horarios y el café se prepara con calma. Ven a desayunar tarde, a merendar pronto o a lo que te pida el cuerpo.</p>
+          <p class="frase" data-r style="--d:.15s">Para desayunar tarde o merendar pronto: la cocina sirve brunch toda la jornada, el café se prepara al momento y la bollería sale de nuestro horno cada mañana.</p>
         </div>
         <div class="grid esencia-cuerpo">
           <figure class="esencia-a">
             <div class="foto" data-foto><img src="fotos-demo/tostada-aguacate.webp" alt="Tostada de masa madre con aguacate y huevo sobre un plato blanco" decoding="async"></div>
-            <div class="sello" aria-hidden="true">
-              <svg viewBox="0 0 120 120"><defs><path id="circulo" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#circulo" textLength="292" lengthAdjust="spacing">Brunch · Café de especialidad · Horno propio ·</textPath></text></svg>
-              <b>&#10043;</b>
-            </div>
             <figcaption data-r>Tostada de masa madre, aguacate y huevo a baja temperatura</figcaption>
           </figure>
           <div class="esencia-lado">
@@ -573,11 +516,11 @@
               <div class="foto" data-foto style="--d:.1s"><img src="fotos-demo/cafes.webp" alt="Tres cafés con latte art brindando sobre una mesa de madera" decoding="async"></div>
               <figcaption data-r>Espresso, filtro y matcha para empezar</figcaption>
             </figure>
-            <ol class="rituales">
+            <ul class="rituales">
               <li data-r><h3>Brunch todo el día</h3><p>Huevos, tostadas de masa madre, tortitas y bowls hasta la hora de cierre.</p></li>
               <li data-r style="--d:.08s"><h3>Café de especialidad</h3><p>Granos de origen tostados en pequeños lotes, en espresso o en filtro. También matcha ceremonial.</p></li>
               <li data-r style="--d:.16s"><h3>Horno propio</h3><p>Cruasanes, cookies y tartas que salen del horno cada mañana.</p></li>
-            </ol>
+            </ul>
           </div>
         </div>
       </div>
@@ -586,9 +529,8 @@
     <section class="seccion oscuro seleccion" id="favoritos" aria-labelledby="t-favoritos">
       <div class="wrap">
         <div class="grid cabeza">
-          <div><p class="ojo" data-r>Lo más pedido</p>
-          <h2 id="t-favoritos" data-split>Los favoritos de la casa</h2></div>
-          <p data-r>Lo que más se pide. La carta completa, justo debajo.</p>
+          <div><h2 id="t-favoritos" data-split>Los favoritos de la casa</h2></div>
+          <p data-r>Los tres platos que más se piden. La carta completa está justo debajo.</p>
         </div>
         <div class="sel">
           <article class="pieza pieza-a">
@@ -607,15 +549,13 @@
             <p data-r>Matcha ceremonial, frío o caliente, con la leche que prefieras.</p>
           </article>
         </div>
-        <span class="deslizar" aria-hidden="true">Desliza para ver más</span>
       </div>
     </section>
 
     <section class="seccion carta" id="carta" aria-labelledby="t-carta">
       <div class="wrap">
         <div class="grid cabeza">
-          <div><p class="ojo" data-r>Carta</p>
-          <h2 id="t-carta" data-split>Nuestra carta</h2></div>
+          <div><h2 id="t-carta" data-split>Carta</h2></div>
           <p class="tinta-2" data-r>Brunch hasta la hora de cierre. Leche vegetal sin coste extra.</p>
         </div>
         <div data-r>
@@ -668,17 +608,15 @@
     <section class="seccion blanco visita" id="visitanos" aria-labelledby="t-visita">
       <div class="wrap grid">
         <div class="visita-texto">
-          <p class="ojo" data-r>Dónde estamos</p>
           <h2 id="t-visita" data-split>Visítanos</h2>
           <p class="direccion" data-r>Calle de los Tostadores, 12, Madrid</p>
           <div class="visita-acciones" data-r style="--d:.1s">
-            <a class="btn btn-main" href="#" data-demo aria-disabled="true" title="Enlace desactivado en la demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a>
-            <button class="btn btn-borde" type="button" data-abrir="v-contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>Reservar</button>
-            <a class="btn btn-borde" href="#" data-demo aria-disabled="true" title="Enlace desactivado en la demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Instagram</a>
+            <a class="btn btn-main" data-demo aria-disabled="true" title="Enlace desactivado en la demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a>
+            <button class="btn btn-borde" type="button" data-abrir="v-contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>Reservar mesa</button>
           </div>
           <div class="horario-bloque" data-r style="--d:.15s">
             <span class="ancla" id="horario"></span>
-            <p class="ojo">Horario</p>
+            <h3 class="horario-tit">Horario</h3>
             <p class="visita-estado"><i aria-hidden="true"></i><span data-estado></span></p>
             <table class="horario"><caption class="oculto">Horario semanal</caption><tbody data-horario></tbody></table>
           </div>
@@ -704,7 +642,7 @@
         </div>
         <div>
           <h3>Dirección</h3>
-          <a class="enlace subrayado" href="#" data-demo aria-disabled="true" title="Enlace desactivado en la demo" title="Abrir en Google Maps">Calle de los Tostadores, 12, Madrid</a>
+          <a class="enlace subrayado" data-demo aria-disabled="true" title="Enlace desactivado en la demo">Calle de los Tostadores, 12, Madrid</a>
         </div>
         <div>
           <h3>Horario</h3>
@@ -712,10 +650,9 @@
         </div>
         <div>
           <h3>Síguenos</h3>
-          <a class="enlace subrayado" href="#" data-demo aria-disabled="true" title="Enlace desactivado en la demo" title="Abrir Instagram">@ambrola.demo</a>
+          <a class="enlace subrayado" data-demo aria-disabled="true" title="Enlace desactivado en la demo">@ambrola.demo</a>
         </div>
       </div>
-      <p class="pie-marca" aria-hidden="true">Ambrola</p>
       <div class="pie-legal">
         <span>© 2026 Ambrola</span>
         <span>Web de demostración: negocio, carta y datos ficticios.</span>
@@ -725,7 +662,7 @@
     </div>
   </footer>
 <!-- /pie -->
-<p class="aviso-demo">Web demo · datos ficticios</p>
+<p class="aviso-demo">Web de demostración</p>
 
 <script src="js/main.js"></script>
 </body>
