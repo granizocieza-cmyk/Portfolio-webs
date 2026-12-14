@@ -13,4 +13,4 @@ Portfolio de webs para bares, restaurantes, cafeterías y tiendas.
 
 ## Contacto
 
-[WhatsApp](https://wa.me/34608706199) · [Instagram](https://www.instagram.com/rodri_fnl/) · [Fiverr](https://www.fiverr.com/rodrigo_fnl)
+[LinkedIn](https://www.linkedin.com/in/rodrigo-granizo-cieza-69457a424/) · [Instagram](https://www.instagram.com/rodri_fnl/) · [Fiverr](https://www.fiverr.com/rodrigo_fnl)
