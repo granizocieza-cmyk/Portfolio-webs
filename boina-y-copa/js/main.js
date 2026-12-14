@@ -2,6 +2,13 @@
   'use strict';
   document.documentElement.classList.add('js');
 
+  // Fotos opcionales: si no cargan, su hueco se marca como vacío (antes era un onerror en el HTML, que la CSP bloquea)
+  document.querySelectorAll('img[data-si-falta]').forEach(function (img) {
+    var vacia = function () { img.parentNode.classList.add('is-empty'); };
+    if (img.complete && !img.naturalWidth) vacia();
+    else img.addEventListener('error', vacia);
+  });
+
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Horario y estado ---------- */

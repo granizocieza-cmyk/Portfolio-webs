@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bar Restaurant Boina y Copa · Madrid</title>
   <meta name="description" content="Bar restaurante en el centro de Madrid. Tostas, bocadillos, gambas, torreznos caseros y terraza. Carta, horario y teléfono: 600 000 000.">
@@ -14,9 +15,7 @@
   <meta property="og:title" content="Bar Restaurant Boina y Copa · Madrid">
   <meta property="og:description" content="Tostas, bocadillos, gambas y torreznos caseros en el centro de la ciudad. Con terraza.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="css/style.css?v=3">
 
   <script type="application/ld+json">
@@ -166,7 +165,7 @@
       <div class="wrap">
         <h2 id="terraza-h" class="sec-title">Terraza</h2>
         <div class="photo photo--wide" data-foto="terraza">
-          <img src="img/fotos/terraza.webp" width="1215" height="283" alt="Terraza del bar" loading="lazy" onerror="this.parentNode.classList.add('is-empty')">
+          <img src="img/fotos/terraza.webp" width="1215" height="283" alt="Terraza del bar" loading="lazy" data-si-falta>
           <div class="ph ph--wide" role="img" aria-label="Terraza"><span>Terraza</span></div>
         </div>
         <p class="terraza__txt"><strong>Tenemos terraza.</strong></p>
@@ -212,8 +211,8 @@
     </form>
   </dialog>
 
-  <script src="js/carta.js?v=3"></script>
-  <script src="js/main.js?v=3"></script>
+  <script src="js/carta.js?v=4"></script>
+  <script src="js/main.js?v=4"></script>
 <style>@media (max-width:860px){#pf-back{bottom:92px!important;left:12px!important;padding:9px 13px!important;font-size:12px!important}}</style><a href="../" id="pf-back" style="position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(24,24,27,.92);color:#f4f1ea;font:600 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 8px 24px -8px rgba(0,0,0,.45);backdrop-filter:blur(6px)">&larr; Volver al portfolio</a>
 </body>
 </html>
